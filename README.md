@@ -38,12 +38,43 @@ Direct, always-latest download (arm64):
 ## 🛠️ Build from source
 
 ```bash
+flutter pub get
+
 # Web
-flutter build web
+flutter build web --base-href /pomodoro-pro/
 flutter run -d chrome
 
-# Android
-flutter build apk --release
+# Android — split per ABI, then publish only the arm64-v8a APK
+flutter build apk --release --split-per-abi
+```
+
+> **Use `--split-per-abi`, not a plain `flutter build apk --release`.**
+> A universal/single-target build drags plugin AARs' `armeabi-v7a`/`x86_64`
+> copies of `libdartjni.so` into the APK while shipping `libflutter.so` for one
+> ABI only; Android then treats the APK as 32-bit compatible, installs it, and
+> the app crashes on launch. `.github/workflows/android-release.yml` builds and
+> verifies this automatically.
+
+### Release signing
+
+Release APKs are signed with the real upload key when `android/key.properties`
+exists, and fall back to the debug keystore (with a build warning) otherwise.
+Set it up once:
+
+```bash
+cp android/key.properties.example android/key.properties   # then fill in values
+keytool -genkeypair -v -keystore android/upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+`android/key.properties` and the `.jks` are git-ignored — never commit them, and
+back them up: losing the key means you can no longer update existing installs.
+
+### Tests
+
+```bash
+flutter analyze
+flutter test
 ```
 
 ## 🏗️ Tech Stack

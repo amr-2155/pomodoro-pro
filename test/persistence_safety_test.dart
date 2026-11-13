@@ -87,4 +87,53 @@ void main() {
         DatabaseService.getMergedQuotes().map((q) => q['id']).toSet();
     expect(quoteIds.contains('custom_test_quote'), isTrue);
   });
+
+  test('restore never replays the source device live timer state', () async {
+    // A backup taken while a session was running carries countdownActive /
+    // countdownEndMs / stopwatchActive. Restoring those keys made the target
+    // device open with a phantom "your session ended while you were away"
+    // completion card and save a session that never happened there.
+    await DatabaseService.setSetting('darkMode', false);
+    const backup = '{"version":1,"settings":{'
+        '"darkMode":true,'
+        '"countdownActive":true,'
+        '"countdownEndMs":123,'
+        '"countdownStartMs":1,'
+        '"stopwatchActive":true,'
+        '"smCompletionPending":true,'
+        '"smCompletionDataJson":"{}"'
+        '}}';
+
+    await DatabaseService.restoreBackup(backup);
+
+    expect(
+      DatabaseService.getSetting('darkMode', defaultValue: false),
+      isTrue,
+      reason: 'ordinary preferences must still restore',
+    );
+    expect(
+      DatabaseService.getSetting('countdownActive', defaultValue: false),
+      isFalse,
+      reason: 'a running countdown belongs to the source device',
+    );
+    expect(
+      DatabaseService.getSetting('countdownEndMs', defaultValue: 0),
+      0,
+    );
+    expect(
+      DatabaseService.getSetting('stopwatchActive', defaultValue: false),
+      isFalse,
+    );
+    expect(
+      DatabaseService.getSetting('smCompletionPending', defaultValue: false),
+      isFalse,
+    );
+    expect(
+      DatabaseService.getSetting('smCompletionDataJson', defaultValue: 'x'),
+      'x',
+    );
+
+    // Leave the theme as the other tests expect it.
+    await DatabaseService.setSetting('darkMode', false);
+  });
 }

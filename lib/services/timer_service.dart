@@ -52,6 +52,17 @@ class TimerService extends ChangeNotifier {
   static const String _cdTaskId = 'countdownTaskId';
 
   bool _completing = false;
+  bool _disposed = false;
+
+  /// `ChangeNotifier.notifyListeners()` throws once the notifier is disposed,
+  /// and several paths here notify from an `await` continuation (the Hive
+  /// write inside `_completeSession`, the async session restore). Guard those
+  /// so a fast dispose (app closed / screen torn down) cannot turn a completed
+  /// session into an exception.
+  void _notifyIfAlive() {
+    if (!_disposed) notifyListeners();
+  }
+
   /// True when the OS itself holds a scheduled end-of-session alarm.
   /// When true, _finish() must NOT post an immediate duplicate.
   bool _endNotificationScheduled = false;
@@ -178,7 +189,11 @@ double get progress =>
   }
 
   void start() {
-    if (_running) return;
+    // `_completing` is still true while `_completeSession` awaits its Hive
+    // write, and that continuation ends by calling `_switchMode()`. Starting
+    // a new session inside that window would have its mode/duration
+    // overwritten by the trailing completion, so refuse the tap instead.
+    if (_running || _completing) return;
     AudioService.stopCompletionLoop();
     if (_mode == TimerMode.stopwatch) {
       _startStopwatchRun();
@@ -338,7 +353,7 @@ double get progress =>
       // moment the user happened to reopen the app (which can be days later).
       await _completeSession(showNotification: false, endedAt: end);
       DebugLogger.log('RESTORE', 'AFTER _completeSession');
-      notifyListeners();
+      _notifyIfAlive();
     }
   }
 
@@ -354,6 +369,10 @@ double get progress =>
   }
 
   void pause() {
+    // Never mutate timer state while a completion is mid-write: it clears the
+    // persisted countdown and cancels the pending notification the completion
+    // path is still relying on.
+    if (_completing) return;
     if (_mode == TimerMode.stopwatch) {
       if (!_running) return;
       _stopwatchElapsed = stopwatchElapsed;
@@ -432,6 +451,10 @@ double get progress =>
   }
 
   void skip() {
+    // Same race as start(): a second tap while the completion write is in
+    // flight would re-enter `_completeSession` (double session row, double
+    // counter bump). One completion per session.
+    if (_completing) return;
     if (_mode == TimerMode.stopwatch) {
       _finishStopwatch();
       return;
@@ -626,7 +649,7 @@ double get progress =>
       // failed write used to silently drop every later session.
       _wasSkipped = false;
       _completing = false; // ready for the next session
-      notifyListeners();
+      _notifyIfAlive();
     }
   }
 
@@ -811,11 +834,23 @@ double get progress =>
     final interval = DatabaseService.longBreakInterval;
     switch (_mode) {
       case TimerMode.focus:
-        if (_sessionCount % interval == 0) {
+        // A long break must be *earned*: only a completed focus session whose
+        // count landed on the interval grants one.
+        //
+        // Deriving this from `_sessionCount % interval == 0` alone sent a
+        // brand-new user (count 0, so `0 % 4 == 0`) into an unearned
+        // 15-minute long break after they skipped their very first focus
+        // session, and did the same after any skip landing on a multiple of
+        // the interval.
+        final longBreakEarned = !_wasSkipped &&
+            _sessionCount > 0 &&
+            _sessionCount % interval == 0;
+        if (longBreakEarned) {
           _mode = TimerMode.longBreak;
         } else {
           _mode = TimerMode.shortBreak;
-        }        _updateDurationForMode();
+        }
+        _updateDurationForMode();
         break;
       case TimerMode.shortBreak:
       case TimerMode.longBreak:
@@ -872,6 +907,7 @@ double get progress =>
 
   @override
   void dispose() {
+    _disposed = true;
     _lifecycleListener?.dispose();
     _timer?.cancel();
     if (stopwatchInProgress) _persistStopwatch();

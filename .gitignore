@@ -50,6 +50,11 @@ app.*.map.json
 # Local archives
 lib.zip
 
+# Built release artifacts. ~25 MB per APK and they were previously committed,
+# which is why .git/ had grown to ~172 MB. Publish them as GitHub Release
+# assets (or workflow artifacts) instead of committing them.
+/releases/
+
 # Landing site lives in its own repo (amr-2155/pomodoro-landing)
 /landing/
 

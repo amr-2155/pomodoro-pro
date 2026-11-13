@@ -1,0 +1,49 @@
+name: CI
+
+# The repository previously had NO gate at all: the only workflow built and
+# deployed the web app on push, so nothing ever ran the analyzer or the test
+# suite before a change went live. This workflow is that gate.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned on purpose: the platform files are sensitive to Flutter/Gradle
+  # drift, and pubspec.lock already requires a modern SDK. Bump this together
+  # with the local SDK, never independently.
+  FLUTTER_VERSION: '3.44.6'
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Unit & widget tests
+        run: flutter test --reporter expanded
+
+      # Catches web-only compile breaks (conditional `dart.library.js_interop`
+      # imports are not exercised by the VM test runner).
+      - name: Build web
+        run: flutter build web --release --base-href /pomodoro-pro/

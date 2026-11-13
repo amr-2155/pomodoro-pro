@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # Pinned: floating on `stable` meant a Flutter release could change
+          # compile output/platform templates between two deployments of
+          # identical source. Keep in sync with .github/workflows/ci.yml.
+          flutter-version: '3.44.6'
           channel: stable
           cache: true
       - run: flutter pub get

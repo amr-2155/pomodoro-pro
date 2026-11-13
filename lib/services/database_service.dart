@@ -53,6 +53,35 @@ class DatabaseService {
     _customQuotesBox,
   ];
 
+  /// Settings that describe **this device's live in-memory state**, not user
+  /// preferences. They are still written to a backup file (older builds do the
+  /// same, and the key set is harmless), but they are never restored:
+  ///
+  /// * `countdownActive`/`stopwatchActive`/… describe a session that was
+  ///   running on the *source* device. Restoring them made the app open with a
+  ///   phantom "your session ended while you were away" completion card (and
+  ///   saved a phantom session) on the next launch.
+  /// * `smCompletionPending`/`smCompletionDataJson` are the in-flight
+  ///   completion card of the source device.
+  static const Set<String> _volatileSettingKeys = {
+    'countdownActive',
+    'countdownEndMs',
+    'countdownStartMs',
+    'countdownRemainingSec',
+    'countdownTotalSec',
+    'countdownModeIdx',
+    'countdownProjectId',
+    'countdownTaskId',
+    'stopwatchActive',
+    'stopwatchElapsedMs',
+    'swRunStartMs',
+    'stopwatchStartedAtMs',
+    'stopwatchProjectId',
+    'stopwatchTaskId',
+    'smCompletionPending',
+    'smCompletionDataJson',
+  };
+
   static Future<void> init({String? hivePath}) async {
     if (!_hiveInitialized) {
       if (hivePath != null) {
@@ -1037,7 +1066,12 @@ class DatabaseService {
     final settings = decoded['settings'];
     if (settings is Map) {
       for (final entry in settings.entries) {
-        await _settings.put(entry.key.toString(), entry.value);
+        final key = entry.key.toString();
+        // Skip the source device's live timer/completion state: replaying it
+        // would fabricate a session that never happened here (see
+        // [_volatileSettingKeys]).
+        if (_volatileSettingKeys.contains(key)) continue;
+        await _settings.put(key, entry.value);
       }
     }
 
