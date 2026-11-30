@@ -125,7 +125,14 @@ class VoiceCountService extends ChangeNotifier {
 
     final ready = await _ensureReady();
     if (!ready || !_wantListening) {
-      if (!ready) _set(_failureStatus);
+      if (!ready) {
+        // Unavailable / blocked: nothing can restart until the user fixes the
+        // permission or device, so stop the watchdog instead of spinning.
+        _wantListening = false;
+        _watchdogTimer?.cancel();
+        _watchdogTimer = null;
+        _set(_failureStatus);
+      }
       return;
     }
     await _startSession();
@@ -142,6 +149,8 @@ class VoiceCountService extends ChangeNotifier {
     _watchdogTimer?.cancel();
     _watchdogTimer = null;
     _soundLevel = 0;
+    _message = null;
+    _transcript = '';
     try {
       if (_speech.isListening) await _speech.stop();
     } catch (_) {}
@@ -439,11 +448,12 @@ class VoiceCountService extends ChangeNotifier {
           _scheduleRestartIfNeeded(delay: Duration.zero);
           return;
         }
-        // Engine claims to listen but has been silent far longer than
-        // `pauseFor` without reporting — it is stalled. Force a fresh
-        // session instead of waiting on a dead recognizer.
+        // Engine claims to listen but has produced nothing for much longer
+        // than a normal pause. On the web the browser can keep a healthy
+        // session idle indefinitely, so use a generous threshold; a real
+        // stall is usually caught by the `isListening` check above.
         final idle = DateTime.now().difference(_lastActivity) >
-            _pauseFor + const Duration(seconds: 5);
+            _pauseFor + const Duration(seconds: 30);
         if (idle) {
           _sessionActive = false;
           _tracker.markSessionBoundary();

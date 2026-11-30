@@ -334,8 +334,11 @@ class VoiceCountTracker {
     if (_boundary) {
       _boundary = false;
       // A final that closes the utterance we were already counting can arrive
-      // just after the session-end status; it must not be counted again.
+      // just after the session-end status; it must not be counted again. If
+      // the previous result was itself a final, the utterance is already
+      // closed, so a final after the boundary belongs to the new session.
       final lateFinal = finalResult &&
+          !_lastWasFinal &&
           previous != null &&
           (text == previous || text.startsWith(previous));
       if (!lateFinal) {

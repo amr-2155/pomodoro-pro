@@ -120,6 +120,15 @@ void main() {
       expect(tracker.total, 1);
     });
 
+    test('بعد نتيجة نهائية وحدود جلسة، النتيجة النهائية التالية تُحسب', () {
+      final tracker = VoiceCountTracker(subhanAllah);
+
+      expect(tracker.add('سبحان الله', finalResult: true), 1);
+      tracker.markSessionBoundary();
+      expect(tracker.add('سبحان الله', finalResult: true), 1);
+      expect(tracker.total, 2);
+    });
+
     test('النتيجة النهائية التي تكرر الجزئية لا تُحسب مرتين', () {
       final tracker = VoiceCountTracker(subhanAllah);
 
