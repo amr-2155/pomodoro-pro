@@ -137,6 +137,23 @@ class VoiceDhikrMatcher {
     return best;
   }
 
+  /// How many dhikr repetitions were said in [transcript], accepting **any**
+  /// of the six supported adhkar rather than only the selected one.
+  ///
+  /// Counts are summed because the variants are distinct phrases: saying
+  /// «سبحان الله» then «أستغفر الله» is two repetitions, whichever dhikr the
+  /// tasbeeh chip happens to show. This is what keeps the counter moving when
+  /// the user forgets to switch the chip.
+  static int countAny(String transcript) {
+    final text = compact(transcript);
+    if (text.isEmpty) return 0;
+    var total = 0;
+    for (final index in _variants.keys) {
+      total += count(text, index);
+    }
+    return total;
+  }
+
   static int _countNonOverlapping(String haystack, String needle) {
     var count = 0;
     var from = 0;
@@ -231,41 +248,148 @@ class VoiceDhikrMatcher {
 /// Turns the transcript stream of one listening session into a stream of
 /// increments — "how many repetitions were said *since last time*".
 ///
-/// Why this exists: speech engines report the same utterance several times.
-/// Android sends a growing partial result and then repeats it as final. The
-/// Web Speech API (used by `speech_to_text` on the web) only ever reports
-/// partial results — the plugin hard-codes `ResultType.partial` — so anything
-/// that waits for `result.finalResult` never counts anything in a browser.
+/// Why this exists: speech engines report the same utterance several times,
+/// and their transcripts are not consistent across platforms:
 ///
-/// Counting the highest number of repetitions seen so far in the session and
-/// emitting only the difference gives exactly one increment per spoken
-/// repetition on every platform, while still tolerating engines that rewrite
-/// the transcript as they refine it (a rewrite never counts twice because the
-/// reported total is monotonic).
+///  * **Web** (Web Speech API): the plugin aggregates every phrase of the
+///    session into one growing string, so the same utterance arrives as
+///    `سبحان` → `سبحان الله` → `سبحان الله سبحان الله`.
+///  * **Android**: `onPartialResults` reports the *current* utterance only, so
+///    the transcript drops back to a short phrase for every new repetition.
+///
+/// The previous implementation assumed a single monotonically growing
+/// transcript and remembered the highest count seen for the whole session.
+/// That worked in the browser but silently ignored every repetition after the
+/// first on Android: the second `استغفر الله` produced the same count as the
+/// first, so the delta was zero and the counter froze.
+///
+/// This tracker is utterance-aware instead:
+///  * a transcript that **extends** the previous one belongs to the same
+///    utterance (growing partial, or the web's cumulative transcript), so only
+///    the difference is emitted;
+///  * a **final** result closes the utterance on mobile, so the next result is
+///    counted as a new repetition even when it is word-for-word identical;
+///  * the service calls [markSessionBoundary] whenever a recognizer session
+///    ends, so a restart can never swallow the first repetition of the next
+///    session (the exact bug that froze the counter after one count);
+///  * a rapid rewrite of the same utterance never double counts;
+///  * per-update increments are capped so a wild transcript cannot add a
+///    hundred counts at once.
 class VoiceCountTracker {
-  VoiceCountTracker(this.dhikrIndex);
+  VoiceCountTracker(
+    this.dhikrIndex, {
+    this.anyDhikr = false,
+    this.aggregateTranscripts = false,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
 
   /// Which dhikr is being counted, see [VoiceDhikrMatcher.count].
   final int dhikrIndex;
 
-  int _reported = 0;
+  /// Count any supported dhikr, not just [dhikrIndex].
+  final bool anyDhikr;
+
+  /// True on the web, where `speech_to_text` concatenates every phrase of the
+  /// session into one growing transcript. Mobile recognizers report the
+  /// current utterance only.
+  final bool aggregateTranscripts;
+
+  final DateTime Function() _clock;
+
+  /// Window in which a rewritten (non-prefix) transcript is still the same
+  /// utterance, e.g. the engine replacing its own hypothesis.
+  static const Duration _rewriteWindow = Duration(milliseconds: 450);
+
+  /// Hard cap per update: protects the counter from a runaway transcript.
+  static const int _maxDelta = 10;
+
+  int _total = 0;
+  String? _lastText;
+  DateTime? _lastAt;
+  bool _lastWasFinal = false;
+  bool _boundary = false;
+  int _utteranceCounted = 0;
 
   /// Repetitions already reported for this session.
-  int get total => _reported;
+  int get total => _total;
+
+  /// Marks the end of a recognizer session (done / notListening / error /
+  /// forced restart). The next result belongs to a new utterance even if its
+  /// transcript happens to look like the previous one, which is exactly the
+  /// case that used to freeze the counter after the first repetition.
+  void markSessionBoundary() => _boundary = true;
 
   /// Feeds a (partial or final) transcript and returns how many new
   /// repetitions should be added to the counter. Returns 0 when the
   /// transcript adds nothing new.
-  int add(String transcript) {
+  int add(String transcript, {bool finalResult = false}) {
     final text = VoiceDhikrMatcher.compact(transcript);
     if (text.isEmpty) return 0;
-    final seen = VoiceDhikrMatcher.count(text, dhikrIndex);
-    if (seen <= _reported) return 0;
-    final delta = seen - _reported;
-    _reported = seen;
-    return delta;
+
+    final now = _clock();
+    var previous = _lastText;
+    final elapsed =
+        _lastAt == null ? const Duration(days: 1) : now.difference(_lastAt!);
+
+    if (_boundary) {
+      _boundary = false;
+      // A final that closes the utterance we were already counting can arrive
+      // just after the session-end status; it must not be counted again.
+      final lateFinal = finalResult &&
+          previous != null &&
+          (text == previous || text.startsWith(previous));
+      if (!lateFinal) {
+        previous = null;
+        _utteranceCounted = 0;
+        _lastWasFinal = false;
+      }
+    }
+
+    final bool sameUtterance;
+    if (previous == null) {
+      sameUtterance = false;
+    } else if (_lastWasFinal && !aggregateTranscripts) {
+      // A final result closes the utterance on mobile. Anything after it is a
+      // new utterance — even an identical transcript — unless it is a
+      // duplicate of that same final.
+      sameUtterance = finalResult && text == previous;
+    } else if (text == previous || text.startsWith(previous)) {
+      // Growing partial (mobile) or cumulative session transcript (web):
+      // the same utterance, only the difference is new.
+      sameUtterance = true;
+    } else if (elapsed < _rewriteWindow) {
+      // The engine replaced its own hypothesis mid-utterance.
+      sameUtterance = true;
+    } else {
+      sameUtterance = false;
+    }
+
+    if (!sameUtterance) _utteranceCounted = 0;
+
+    final seen = _count(text);
+    var added = seen - _utteranceCounted;
+    if (added < 0) added = 0;
+    if (added > _maxDelta) added = _maxDelta;
+    if (seen > _utteranceCounted) _utteranceCounted = seen;
+
+    _lastText = text;
+    _lastAt = now;
+    _lastWasFinal = finalResult;
+    _total += added;
+    return added;
   }
 
+  int _count(String text) => anyDhikr
+      ? VoiceDhikrMatcher.countAny(text)
+      : VoiceDhikrMatcher.count(text, dhikrIndex);
+
   /// Starts a fresh listening session.
-  void reset() => _reported = 0;
+  void reset() {
+    _total = 0;
+    _lastText = null;
+    _lastAt = null;
+    _lastWasFinal = false;
+    _boundary = false;
+    _utteranceCounted = 0;
+  }
 }

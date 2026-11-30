@@ -56,6 +56,22 @@ void main() {
     });
   });
 
+  group('VoiceDhikrMatcher.countAny', () {
+    test('يعدّ أي ذكر من الستة', () {
+      expect(VoiceDhikrMatcher.countAny('أستغفر الله'), 1);
+      expect(VoiceDhikrMatcher.countAny('سبحان الله'), 1);
+      expect(VoiceDhikrMatcher.countAny('الحمد لله'), 1);
+      expect(VoiceDhikrMatcher.countAny('الله أكبر'), 1);
+    });
+
+    test('يجمع ذكرين مختلفين في نفس النص', () {
+      expect(
+        VoiceDhikrMatcher.countAny('سبحان الله الحمد لله'),
+        2,
+      );
+    });
+  });
+
   group('VoiceCountTracker', () {
     test('النتيجة الجزئية المتزايدة تُحسب مرة واحدة فقط', () {
       final tracker = VoiceCountTracker(subhanAllah);
@@ -66,13 +82,42 @@ void main() {
       expect(tracker.total, 1);
     });
 
-    test('التكرار التالي يضيف واحدًا فقط', () {
+    test('النص التراكمي على الويب يعدّ الإضافات فقط', () {
+      final tracker =
+          VoiceCountTracker(subhanAllah, aggregateTranscripts: true);
+
+      expect(tracker.add('سبحان الله'), 1);
+      expect(tracker.add('سبحان الله سبحان الله'), 1);
+      expect(tracker.add('سبحان الله سبحان الله سبحان الله'), 1);
+      expect(tracker.total, 3);
+    });
+
+    test('التكرار بعد نتيجة نهائية يُحسب من جديد (أندرويد)', () {
       final tracker = VoiceCountTracker(subhanAllah);
 
       expect(tracker.add('سبحان الله'), 1);
-      expect(tracker.add('سبحان الله سبحان'), 1);
-      expect(tracker.add('سبحان الله سبحان الله'), 0);
+      expect(tracker.add('سبحان الله', finalResult: true), 0);
+      expect(tracker.add('سبحان الله'), 1);
+      expect(tracker.add('سبحان الله', finalResult: true), 0);
       expect(tracker.total, 2);
+    });
+
+    test('حدود الجلسة تمنع ضياع أول تكرار بعد إعادة التشغيل', () {
+      final tracker = VoiceCountTracker(subhanAllah);
+
+      expect(tracker.add('سبحان الله'), 1);
+      tracker.markSessionBoundary();
+      expect(tracker.add('سبحان الله'), 1);
+      expect(tracker.total, 2);
+    });
+
+    test('النتيجة النهائية المتأخرة بعد حدود الجلسة لا تُحسب مرتين', () {
+      final tracker = VoiceCountTracker(subhanAllah);
+
+      expect(tracker.add('سبحان الله'), 1);
+      tracker.markSessionBoundary();
+      expect(tracker.add('سبحان الله', finalResult: true), 0);
+      expect(tracker.total, 1);
     });
 
     test('النتيجة النهائية التي تكرر الجزئية لا تُحسب مرتين', () {
@@ -90,6 +135,29 @@ void main() {
       expect(tracker.add('سبحان الله وبحمده'), 0);
       expect(tracker.add('سبحان الله'), 0);
       expect(tracker.total, 1);
+    });
+
+    test('anyDhikr يعدّ ذكرًا مختلفًا عن المختار', () {
+      final tracker =
+          VoiceCountTracker(subhanAllah, anyDhikr: true);
+
+      expect(tracker.add('أستغفر الله'), 1);
+      expect(tracker.add('أستغفر الله', finalResult: true), 0);
+      expect(tracker.add('الحمد لله'), 1);
+      expect(tracker.total, 2);
+    });
+
+    test('بدون anyDhikr الذكر الآخر لا يُحسب', () {
+      final tracker = VoiceCountTracker(subhanAllah);
+      expect(tracker.add('أستغفر الله'), 0);
+      expect(tracker.total, 0);
+    });
+
+    test('الزيادة الواحدة محدودة بعشرة', () {
+      final tracker = VoiceCountTracker(subhanAllah);
+      final many = List.filled(25, 'سبحان الله').join(' ');
+      expect(tracker.add(many), 10);
+      expect(tracker.total, 10);
     });
 
     test('نص فاضي لا يعدّ شيئًا', () {
@@ -123,12 +191,36 @@ void main() {
       // The browser plugin always reports `ResultType.partial`.
       speech.emit('سبحان');
       speech.emit('سبحان الله');
-      speech.emit('سبحان الله', finalResult: true);
+      // The engine re-emits the same partial while the user pauses.
+      speech.emit('سبحان الله');
 
       expect(counted, 1, reason: 'التكرار الواحد لازم يتحسب مرة واحدة');
 
       speech.emit('سبحان الله سبحان الله');
       expect(counted, 2);
+
+      service.dispose();
+    });
+
+    test('أندرويد: كل نتيجة نهائية تفتح تكرارًا جديدًا', () async {
+      final speech = _FakeSpeech();
+      final service = VoiceCountService(speech: speech);
+      var counted = 0;
+
+      await service.start(
+        dhikrIndex: subhanAllah,
+        onCount: (times) => counted += times,
+      );
+
+      // Android reports the current utterance, then a final result for it.
+      speech.emit('سبحان الله');
+      speech.emit('سبحان الله', finalResult: true);
+      speech.emit('سبحان الله');
+      speech.emit('سبحان الله', finalResult: true);
+      speech.emit('سبحان الله');
+      speech.emit('سبحان الله', finalResult: true);
+
+      expect(counted, 3, reason: 'كل تكرار بعد نتيجة نهائية لازم يتحسب');
 
       service.dispose();
     });

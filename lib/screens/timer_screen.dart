@@ -1454,43 +1454,43 @@ class _TasbeehViewState extends State<_TasbeehView>
       await _voice.stop();
       return;
     }
-    await _voice.start(
-      dhikrIndex: svc.dhikrIndex,
-      onCount: (times) {
-        for (var i = 0; i < times; i++) {
-          _onTap(svc);
-        }
-      },
-    );
+    await _startVoice(svc);
   }
 
-  /// One-shot mic test: hears one utterance, reports what was heard and
-  /// counts it (works for a single repetition or ten in one breath).
+  Future<void> _startVoice(TasbeehService svc) => _voice.start(
+        dhikrIndex: svc.dhikrIndex,
+        onCount: (times) {
+          for (var i = 0; i < times; i++) {
+            _onTap(svc);
+          }
+        },
+      );
+
+  /// One-shot mic test: hears one utterance and counts it (works for a single
+  /// repetition or ten in one breath). It never shows the transcript — the
+  /// counter is the feedback — and it restores continuous counting if the mic
+  /// was on before the test.
   Future<void> _testVoice(TasbeehService svc) async {
     final wasListening = _voice.isActive;
     if (wasListening) await _voice.stop();
     final res = await _voice.listenOnce(dhikrIndex: svc.dhikrIndex);
+    // Resume continuous counting immediately: the test must not silently
+    // switch the feature off.
+    if (wasListening) unawaited(_startVoice(svc));
     if (!mounted) return;
-    final heard = res.heard.trim();
     final messenger = ScaffoldMessenger.of(context);
-    if (heard.isEmpty) {
-      messenger.showSnackBar(const SnackBar(
-        content: Text('لم أسمع شيئًا — اقترب من المايك وجرّب تاني 🎙️'),
-        behavior: SnackBarBehavior.floating,
-      ));
-      return;
-    }
     if (res.times > 0) {
       for (var i = 0; i < res.times; i++) {
         _onTap(svc);
       }
+      messenger.showSnackBar(SnackBar(
+        content: Text('سمعتك ✅ اتحسب ${res.times}'),
+        behavior: SnackBarBehavior.floating,
+      ));
+      return;
     }
-    messenger.showSnackBar(SnackBar(
-      content: Text(
-        res.times > 0
-            ? 'سمعت: «$heard» — اتحسب ${res.times} ✅'
-            : 'سمعت: «$heard» — مش الذكر المختار، جرّب الذكر الصح',
-      ),
+    messenger.showSnackBar(const SnackBar(
+      content: Text('مش سمعت الذكر بوضوح — اقترب من المايك وجرّب تاني 🎙️'),
       behavior: SnackBarBehavior.floating,
     ));
   }
@@ -1499,7 +1499,7 @@ class _TasbeehViewState extends State<_TasbeehView>
   Future<void> _restartVoiceForNewDhikr(TasbeehService svc) async {
     if (!_voice.isActive) return;
     await _voice.stop();
-    await _toggleVoice(svc);
+    await _startVoice(svc);
   }
 
   void _onTap(TasbeehService svc) {
@@ -1656,11 +1656,13 @@ class _TasbeehViewState extends State<_TasbeehView>
                       ],
                       Flexible(
                         child: Text(
-                          _voice.isActive
-                              ? (_voice.transcript.isEmpty
+                          // Never echo the transcript ("استغفر الله"): the
+                          // counter is the feedback. Show only a transient
+                          // "✓ +N" / warning, or the listening hint.
+                          _voice.message ??
+                              (_voice.isActive
                                   ? 'سامعك… اذكر «${svc.currentDhikr}»'
-                                  : _voice.transcript)
-                              : (_voice.message ?? ''),
+                                  : ''),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,

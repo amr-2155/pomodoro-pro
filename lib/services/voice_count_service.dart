@@ -45,9 +45,15 @@ class VoiceCountService extends ChangeNotifier {
   /// to the user instead of silently mis-recognizing Arabic.
   static const String _fallbackLocale = 'ar-SA';
 
-  /// Silence before the recognizer session is recycled. Long enough that a
-  /// normal breathing pause between repetitions is not cut off.
-  static const Duration _pauseFor = Duration(seconds: 10);
+  /// Silence before the recognizer session is recycled.
+  ///
+  /// This value also becomes Android's `EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_
+  /// LENGTH_MILLIS`, and the plugin waits it before reporting `notListening`.
+  /// A long value therefore leaves a long dead window after every utterance,
+  /// during which the mic is not actually being recognized. Two seconds is
+  /// enough for a natural pause between adhkar while keeping that gap short;
+  /// the final result also ends the session immediately (see [_handleResult]).
+  static const Duration _pauseFor = Duration(seconds: 2);
 
   VoiceCountStatus _status = VoiceCountStatus.idle;
   String _transcript = '';
@@ -73,6 +79,7 @@ class VoiceCountService extends ChangeNotifier {
   String? _localeId;
   void Function(int times)? _onCount;
   Timer? _restartTimer;
+  Timer? _messageTimer;
   int _restartAttempts = 0;
   VoiceCountTracker _tracker = VoiceCountTracker(2);
 
@@ -103,6 +110,16 @@ class VoiceCountService extends ChangeNotifier {
     _restartAttempts = 0;
     _lastActivity = DateTime.now();
     _wantListening = true;
+    // One tracker for the whole mic-on period, not one per engine session:
+    // a restart can happen mid-utterance (watchdog, engine recycle) and a
+    // fresh tracker would count the tail of the same utterance twice.
+    _tracker = VoiceCountTracker(
+      dhikrIndex,
+      anyDhikr: true,
+      // The web plugin concatenates every phrase of the session into one
+      // growing transcript; mobile recognizers report the current utterance.
+      aggregateTranscripts: kIsWeb,
+    );
     _startWatchdog();
     _set(VoiceCountStatus.starting);
 
@@ -120,6 +137,8 @@ class VoiceCountService extends ChangeNotifier {
     _sessionActive = false;
     _restartTimer?.cancel();
     _restartTimer = null;
+    _messageTimer?.cancel();
+    _messageTimer = null;
     _watchdogTimer?.cancel();
     _watchdogTimer = null;
     _soundLevel = 0;
@@ -155,7 +174,9 @@ class VoiceCountService extends ChangeNotifier {
       hardTimeout?.cancel();
       completer.complete((
         heard: heard,
-        times: VoiceDhikrMatcher.count(heard, dhikrIndex),
+        // Same rule as continuous mode: any supported dhikr counts, so the
+        // test button keeps working when the chip is on another dhikr.
+        times: VoiceDhikrMatcher.countAny(heard),
       ));
     }
 
@@ -220,6 +241,7 @@ class VoiceCountService extends ChangeNotifier {
   void dispose() {
     _wantListening = false;
     _restartTimer?.cancel();
+    _messageTimer?.cancel();
     _watchdogTimer?.cancel();
     try {
       _speech.cancel();
@@ -297,7 +319,6 @@ class VoiceCountService extends ChangeNotifier {
       return;
     }
     _starting = true;
-    _tracker = VoiceCountTracker(_dhikrIndex);
     try {
       await _speech.listen(
         onResult: _handleResult,
@@ -350,18 +371,36 @@ class VoiceCountService extends ChangeNotifier {
     // Any result proves the session is alive: allow future restarts.
     _restartAttempts = 0;
 
-    final added = _tracker.add(heard);
+    final added = _tracker.add(heard, finalResult: result.finalResult);
     if (added > 0) {
-      _message = '✓ ${VoiceDhikrMatcher.normalize(heard)}';
+      _message = '✓ +$added';
+      _clearMessageSoon();
       _onCount?.call(added);
     } else if (result.finalResult && _tracker.total == 0) {
       // A finalized utterance that counted nothing: explain why, once.
-      final match = VoiceDhikrMatcher.detect(heard);
-      _message = match != null
-          ? 'سمعت ذكرًا مختلفًا — اختر الذكر الصحيح أو أعد المحاولة.'
-          : 'لم أسمع الذكر بوضوح… ارفع صوتك قليلًا.';
+      _message = 'مش سامع الذكر بوضوح… ارفع صوتك شوية أو اقرب من المايك.';
+      _clearMessageSoon();
+    }
+
+    if (result.finalResult && !kIsWeb) {
+      // `onResults` means the recognizer has already stopped listening, but
+      // the plugin reports `notListening` only after `pauseFor`. End the
+      // session now so the next utterance is captured immediately instead of
+      // being lost in that dead window.
+      unawaited(_speech.stop().catchError((_) {}));
     }
     notifyListeners();
+  }
+
+  /// Counts are transient feedback, not a status line: clear the "✓ +N"
+  /// after a moment so the mic hint comes back.
+  void _clearMessageSoon() {
+    _messageTimer?.cancel();
+    _messageTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!_wantListening) return;
+      _message = null;
+      notifyListeners();
+    });
   }
 
   void _handleSoundLevel(double level) {
@@ -390,25 +429,29 @@ class VoiceCountService extends ChangeNotifier {
   void _startWatchdog() {
     _watchdogTimer?.cancel();
     _watchdogTimer = Timer.periodic(
-      const Duration(seconds: 2),
-      (_) {
+      const Duration(seconds: 1),
+      (timer) async {
         if (!_wantListening || _starting) return;
         if (!_speech.isListening) {
           _sessionActive = false;
+          _tracker.markSessionBoundary();
           _set(VoiceCountStatus.starting);
-          _scheduleRestartIfNeeded(
-            delay: const Duration(milliseconds: 150),
-          );
+          _scheduleRestartIfNeeded(delay: Duration.zero);
           return;
         }
         // Engine claims to listen but has been silent far longer than
-        // `pauseFor` without reporting — it is stalled. Restart it.
-        final idle =
-            DateTime.now().difference(_lastActivity) > _pauseFor * 2;
+        // `pauseFor` without reporting — it is stalled. Force a fresh
+        // session instead of waiting on a dead recognizer.
+        final idle = DateTime.now().difference(_lastActivity) >
+            _pauseFor + const Duration(seconds: 5);
         if (idle) {
           _sessionActive = false;
+          _tracker.markSessionBoundary();
+          try {
+            await _speech.cancel();
+          } catch (_) {}
           _scheduleRestartIfNeeded(
-            delay: const Duration(milliseconds: 150),
+            delay: const Duration(milliseconds: 250),
           );
         }
       },
@@ -420,14 +463,21 @@ class VoiceCountService extends ChangeNotifier {
     if (status == 'listening') {
       _restartAttempts = 0;
       _lastActivity = DateTime.now();
+      // A stale warning from a previous failed session must not hide the
+      // "I can hear you" hint once the engine is healthy again. Count
+      // feedback ("✓ +N") is left alone; it clears itself.
+      if (_message != null && !_message!.startsWith('✓')) _message = null;
       _set(VoiceCountStatus.listening);
     } else if (status == 'done' ||
         status == 'notListening' ||
         status == 'doneNoResult') {
       // The engine ended this session; a fresh `listen()` is allowed now.
-      // Restart quickly: every millisecond of gap is speech we can miss.
+      // Restart immediately: every millisecond of gap is speech we can miss.
       _sessionActive = false;
-      _scheduleRestartIfNeeded(delay: const Duration(milliseconds: 150));
+      // The next result belongs to a new utterance even if it looks exactly
+      // like the last one.
+      _tracker.markSessionBoundary();
+      _scheduleRestartIfNeeded(delay: Duration.zero);
     }
   }
 
@@ -440,6 +490,7 @@ class VoiceCountService extends ChangeNotifier {
         code.contains('no-speech') ||
         code.contains('speech_timeout') ||
         code == 'aborted') {
+      _tracker.markSessionBoundary();
       _scheduleRestartIfNeeded(delay: const Duration(milliseconds: 200));
       return;
     }
@@ -447,6 +498,7 @@ class VoiceCountService extends ChangeNotifier {
     if (code.contains('network')) {
       // Transient: the connection may return. Keep retrying.
       _message = 'الإنترنت ضعيف… هحاول تاني لوحدي.';
+      _tracker.markSessionBoundary();
       _scheduleRestartIfNeeded(delay: _restartDelay());
       return;
     }
@@ -472,6 +524,7 @@ class VoiceCountService extends ChangeNotifier {
       // No usable mic right now (unplugged, busy, device changed). Keep
       // retrying — the user may fix it without restarting the app.
       _message = 'مش لاقي مايك شغّال — وصّل مايك وجرّب تاني.';
+      _tracker.markSessionBoundary();
       _scheduleRestartIfNeeded(delay: _restartDelay());
       return;
     }
@@ -482,6 +535,7 @@ class VoiceCountService extends ChangeNotifier {
       return;
     }
 
+    _tracker.markSessionBoundary();
     _scheduleRestartIfNeeded(delay: const Duration(milliseconds: 300));
   }
 
