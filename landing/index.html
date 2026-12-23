@@ -1,0 +1,1094 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var t=localStorage.getItem('pp-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;window.RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){document.documentElement.dataset.theme='light';window.RM=false}</script>
+<title>Pomodoro Pro — سبحتك الذكية ورفيق ذِكرك اليومي 📿</title>
+<meta name="description" content="Pomodoro Pro — تطبيق الذِكر والإنتاجية المجاني: سبحة ذكية بعدّاد وهدف، وعدّ بصوتك «سبحان الله» والتطبيق يعدّل وحده، مشاريع أذكار، اقتباسات قرآنية تتبدل تلقائياً، مؤقت بومودورو، إحصائيات. عربي وإنجليزي.">
+<meta name="keywords" content="سبحة إلكترونية, عداد الذكر, تطبيق الذكر, العدّ بالصوت, سبحة صوتية, عدّاد صوتي, voice counter, dhikr voice counter, استغفار, الصلاة على النبي, أذكار, tasbeeh counter, dhikr app, istighfar, salawat, بومودورو, مؤقت بومودورو, pomodoro timer, pomodoro pro, تطبيق تركيز, إدارة الوقت, ورد يومي, أذكار الصباح والمساء, ختمة, ورد قرآني, focus timer, productivity app, adhkar, quran verses, مذاكرة, طلاب, ثانوية عامة, قدرات, تحصيلي">
+<meta name="theme-color" content="#0E1020">
+<meta property="og:title" content="Pomodoro Pro — لسانك رطب بذِكر الله 📿">
+<meta property="og:description" content="سبحة ذكية: عدّاد استغفار وصلاة على النبي ﷺ بهدف وحلقة تقدّم — وقول «سبحان الله» بصوتك وعدّادك يعدّل وحده — مشاريع أذكار، وآيات وأحاديث تتبدل كل 5 ثوانٍ. مجاني وبالعربية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amr-2155.github.io/pomodoro-landing/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pomodoro Pro — سبحتك الذكية ورفيق ذِكرك 📿">
+<meta name="twitter:description" content="سبحة ذكية بعدّاد وهدف، حاسبة الذكر والوقت، مشاريع أذكار، مؤقت بومودورو. مجاني ومفتوح المصدر.">
+<meta name="twitter:image" content="https://amr-2155.github.io/pomodoro-landing/images/og.png">
+<meta property="og:image" content="https://amr-2155.github.io/pomodoro-landing/images/og.png">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="apple-touch-icon" href="images/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pomodoro Pro","applicationCategory":"LifestyleApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["ar","en"],"description":"سبحة ذكية بعدّاد وهدف للاستغفار والصلاة على النبي ﷺ — وقول «سبحان الله» بصوتك يعدّل بعدّادك وحده — مشاريع أذكار، مكتبة آيات وأحاديث، مؤقت بومودورو وإحصائيات.","downloadUrl":["https://github.com/amr-2155/pomodoro-pro/releases/latest/download/pomodoro-pro-arm64.apk","https://amr-2155.github.io/pomodoro-pro/"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل التطبيق مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، Pomodoro Pro مجاني بالكامل ومفتوح المصدر (MIT) بدون إعلانات وبدون حساب."}},
+{"@type":"Question","name":"هل يدعم العربية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يدعم العربية (RTL بخط Cairo) والإنجليزية مع تبديل فوري للاتجاه."}},
+{"@type":"Question","name":"هل يعمل بدون إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"نعم، نسخة الويب PWA تعمل أوفلاين بعد أول تحميل، وكل بياناتك محفوظة محلياً."}},
+{"@type":"Question","name":"كيف أثبّته على الأندرويد؟","acceptedAnswer":{"@type":"Answer","text":"دوس زر تحميل APK في قسم التحميل وحمّل الملف مباشرة، وفعّل التثبيت من مصادر غير معروفة، أو استخدم نسخة الويب."}},
+{"@type":"Question","name":"هل التنبيه يعمل لو قفلت التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"نعم على أندرويد يوجد مؤقت خلفية دقيق مع إشعار يشتغل حتى لو التطبيق مقفول."}},
+{"@type":"Question","name":"هل بياناتي آمنة؟","acceptedAnswer":{"@type":"Answer","text":"بياناتك محلية 100% على جهازك (Hive) ولا تُرسل لأي سيرفر. ويمكنك تصدير نسخة JSON أو CSV."}},
+{"@type":"Question","name":"ما هي مدد الجلسات؟","acceptedAnswer":{"@type":"Answer","text":"الوضع الافتراضي: تركيز 25 دقيقة، راحة قصيرة 5 دقائق، راحة طويلة 15 دقيقة (قابلة للتعديل)، والفاصل كل 4 جلسات — وكلها قابلة للتخصيص، مع هدف يومي قابل للتحديد بالدقائق (يبدأ بـ 480 دقيقة)."}},
+{"@type":"Question","name":"هل يعدّ التطبيق بصوتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم. على نسخة الويب (Chrome/Edge) وفي تطبيق أندرويد: فعّل الوضع الصوتي، قل «سبحان الله» أو أي ذكر من الستة، والتطبيق يعدّ تلقائيًا ويبقى شغّالًا على طول طول ما الخاصية مفتوحة، من غير ما يكتب الذكر على الشاشة — يلزم السماح للميكروفون، ولا يعمل على متصفحات لا تدعم التعرف على الكلام."}},
+{"@type":"Question","name":"هل يوجد إحصائيات؟","acceptedAnswer":{"@type":"Answer","text":"نعم: رسوم يومية وأسبوعية وشهرية، بداية أسبوع قابلة للضبط، وتقدّم لكل مشروع ومهمة."}},
+{"@type":"Question","name":"ما هي الأصوات المحيطية؟","acceptedAnswer":{"@type":"Answer","text":"مطر، غابة، محيط، مقهى، ضوضاء بيضاء — على نسخة الويب مع صوت تكتكة وجرس انتهاء."}},
+{"@type":"Question","name":"كيف أضبط هدف 1000 استغفار يومياً؟","acceptedAnswer":{"@type":"Answer","text":"أنشئ مشروعاً باسم استغفار واضبط هدف السبحة 1000، ثم اختر ذكر أستغفر الله وابدأ العد باللمس — الحلقة تمتلئ وتحتفل ببلوغ الهدف."}},
+{"@type":"Question","name":"هل تُحفظ مدة جلسة الذكر؟","acceptedAnswer":{"@type":"Answer","text":"نعم، كل جلسة تسبيح تُحفظ بعدد التكرارات والمدة المستغرقة، وتظهر في الإحصائيات (اليوم والإجمالي)."}},
+{"@type":"Question","name":"ما هي الأذكار والاقتباسات داخل التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"6 أذكار جاهزة (استغفار، صلاة على النبي ﷺ، سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله) ومكتبة آيات قرآنية وأحاديث مصنفة تظهر حسب موضوع مشروعك."}},
+{"@type":"Question","name":"ما هي حاسبة الذكر والوقت؟","acceptedAnswer":{"@type":"Answer","text":"حاسبة داخل شاشة المؤقت (وضع تصاعدي) تقدّر مدة وردك من عدد التكرارات وسرعتك، أو عدد التكرارات المناسب لدقائقك المتاحة — مع قياس سرعتك الفعلية بالعدّ. محلية وفورية."}},
+{"@type":"Question","name":"ماذا أرى عند أول فتح للتطبيق؟","acceptedAnswer":{"@type":"Answer","text":"يفتح التطبيق على شاشة المؤقت مباشرة — مش على السبحة. والسبحة على بُعد ضغطة من زر التبديل، وحاسبة الذكر والوقت موجودة تحت المؤقت على بُعد تمريرة واحدة."}},
+{"@type":"Question","name":"كيف أبلّغ عن مشكلة أو أقترح ميزة؟","acceptedAnswer":{"@type":"Answer","text":"عبر واتساب 01019959117 أو فيسبوك facebook.com/AmrSaidAI أو البريد amrsmka36@gmail.com، أو بفتح Issue على GitHub: github.com/amr-2155/pomodoro-pro."}}
+]}
+</script>
+<style>
+/* ── PRELOADER ── */
+#preloader{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#0E1020,#141736);display:grid;place-items:center;transition:opacity .5s .2s}
+#preloader.fade{opacity:0;pointer-events:none}
+.preload-logo{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));box-shadow:0 0 0 4px rgba(255,255,255,.1);display:grid;place-items:center;animation:floatSpin 2.4s ease-in-out infinite}
+.preload-logo img{width:40px}
+@keyframes floatSpin{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.08) rotate(6deg)}}
+.preload-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:2rem;width:180px}
+.preload-progress{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .6s ease}
+.preload-text{color:rgba(255,255,255,.45);font-size:.8rem;margin-top:1rem;font-family:'Cairo'}
+@media(prefers-reduced-motion:reduce){#preloader{display:none}}
+.rm #preloader{display:none}
+/* ── Parallax layers ── */
+.parallax{position:absolute;inset:0;pointer-events:none}
+.parallax .layer-1{position:absolute;top:10%;left:5%;font-size:3.8rem;opacity:.035}
+.parallax .layer-2{position:absolute;bottom:12%;right:8%;font-size:3rem;opacity:.04}
+.parallax .layer-3{position:absolute;top:55%;left:50%;font-size:2.6rem;opacity:.03}
+@media(max-width:1024px){.parallax .layer-1{font-size:2.4rem}.parallax .layer-2{font-size:1.8rem}.parallax .layer-3{font-size:1.6rem}}
+/* ── Interactive Calculator ── */
+.calc-ring{width:200px;height:200px;margin:1.2rem auto;border-radius:50%;display:grid;place-items:center;cursor:pointer;user-select:none;transition:transform .12s}
+.calc-ring:active{transform:scale(.96)}
+.calc-inner{width:164px;height:164px;border-radius:50%;background:#141736;display:grid;place-items:center;text-align:center;padding:0 1rem}
+.calc-inner b{font-size:2.2rem;color:#fff;line-height:1.1}
+.calc-inner small{color:#B9BDD6;font-size:.82rem}
+.calc-chip{font-size:.75rem;font-weight:800;padding:.3rem .9rem;border-radius:100px;background:rgba(255,255,255,.08);color:#C9CCEA}
+.calc-chip.on{background:linear-gradient(135deg,#34A853,#1E8E3E);color:#fff}
+/* ── Hover lift ── */
+.lift{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.lift:hover,.lift:focus-within{transform:translateY(-6px)}
+/* ── Calc layout ── */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:920px;margin:2.2rem auto 0}
+.calc-card{background:var(--card,#141736);border-radius:22px;padding:1.6rem;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.calc-note{display:inline-block;margin-top:.4rem;font-size:.84rem;color:#B9BDD6}
+.calc-field{margin-top:1rem}
+.calc-field label{display:flex;justify-content:space-between;font-size:.85rem;color:#C9CCEA;margin-bottom:.4rem}
+.calc-field label b{color:#7DE29A}
+.calc-field input[type=range]{width:100%;accent-color:#34A853}
+.calc-modes,.calc-speeds{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0 .2rem}
+@media(max-width:720px){.calc-grid{grid-template-columns:1fr}}
+/* ── Micro-interactions: ripple + tilt polish ── */
+.btn,.calc-chip,.dchip{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rippleAnim .65s ease-out forwards;pointer-events:none;z-index:0}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+.rm .ripple{display:none}
+/* ── Scroll progress bar + shimmering gradient headline ── */
+#scrollBar{position:fixed;top:0;right:0;left:0;height:3px;z-index:200;background:linear-gradient(90deg,#34A853,#8B83FF,#FF6584);transform-origin:right center;transform:scaleX(0);transition:transform .1s linear;pointer-events:none}
+.rm #scrollBar{display:none}
+.hero h1 .grad{background-size:220% 100%;animation:gradShift 4.5s ease-in-out infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.rm .hero h1 .grad{animation:none}
+/* ── Interactive weekly stats demo ── */
+#stats .stats-card{max-width:920px;margin:2.4rem auto 0;background:#141736;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:1.6rem;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.stats-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem}
+.stats-total{text-align:center}
+.stats-total b{display:block;font-size:1.55rem;color:#7BD88F;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats-total small{color:#B9BDD6;font-size:.8rem}
+.stats-chips{display:flex;gap:.5rem}
+.stats-bars{display:flex;gap:.7rem;align-items:flex-end;height:240px;padding-top:44px}
+.sbar{position:relative;flex:1;height:100%;background:none;border:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.45rem;padding:0;cursor:default}
+.sbar .fill{position:relative;width:68%;max-width:46px;min-height:4%;border-radius:10px 10px 4px 4px;height:4%;background:linear-gradient(180deg,#8B83FF,#34A853);transition:height .9s cubic-bezier(.22,1,.36,1)}
+.sbar:hover .fill,.sbar:focus-visible .fill{filter:brightness(1.3)}
+.sbar>span{color:#B9BDD6;font-size:.8rem;font-weight:700}
+.sbar .tip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.8rem;font-weight:800;padding:.15rem .55rem;border-radius:8px;transition:background .25s,border-color .25s;pointer-events:none;white-space:nowrap}
+.sbar:hover .tip,.sbar:focus-visible .tip{background:#34A853;border-color:#34A853}
+.stats-bars.go .fill{height:var(--h)}
+.rm .sbar .fill{transition:none}
+@media(max-width:720px){.stats-bars{height:160px;gap:.35rem}.sbar .fill{max-width:30px}.sbar span{font-size:.6rem}}
+:root{
+  --primary:#6C63FF; --primary-light:#8B83FF; --primary-dark:#4E4BC8;
+  --accent:#FF6584; --success:#34A853; --warning:#FF9800; --error:#E5523F; --info:#00BCD4;
+  --bg-dark:#0E1020; --surface-dark:#1A1D3A; --bg-light:#F4F5F9; --surface:#fff;
+  --text:#1F2430; --muted:#8A93A6; --border:#E4E7EF; --navy:#0E1020; --gold:var(--primary-light);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg-light);color:var(--text);overflow-x:hidden;line-height:1.8}
+/* NAV */
+.nav{position:fixed;top:0;right:0;left:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4vw;transition:.35s;background:transparent}
+.nav-logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:900;font-size:1.25rem;text-decoration:none;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.nav-logo img{width:40px;height:40px;border-radius:12px;box-shadow:0 4px 18px rgba(108,99,255,.5)}
+.nav-logo span{color:var(--primary-light)}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:700;font-size:.95rem;transition:.25s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff!important;padding:.55rem 1.4rem;border-radius:100px;box-shadow:0 8px 24px rgba(108,99,255,.45)}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(14,16,32,.1)}
+.nav.scrolled .nav-links a{color:var(--navy)}
+.nav.scrolled .nav-logo{color:var(--navy);text-shadow:none}
+.nav.scrolled .nav-logo span,.nav.scrolled .nav-logo em{color:var(--primary)}
+.nav.scrolled .mobile-toggle span{background:var(--navy)}
+.mobile-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;z-index:101}
+.mobile-toggle span{width:26px;height:3px;background:#fff;border-radius:3px;transition:.3s}
+/* HERO */
+.hero{min-height:100vh;background:radial-gradient(1000px 500px at 80% -5%,rgba(108,99,255,.45),transparent),radial-gradient(800px 500px at 10% 110%,rgba(255,101,132,.28),transparent),linear-gradient(180deg,#141736,#0E1020 70%);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"text phone";gap:4.5rem;align-items:center;padding:9rem 5vw 6rem;position:relative;overflow:hidden}
+.hero>div:nth-of-type(2){grid-area:text;z-index:1}
+.hero .phone-wrap{grid-area:phone;z-index:1}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:url('images/icon.svg') no-repeat -120px 110%/420px;opacity:.07}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:.4rem 1rem;border-radius:100px;font-size:.85rem;font-weight:700;color:#D9D7FF;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:900;line-height:1.45;margin:1.4rem 0}
+.grad{letter-spacing:.5px}
+.hero h1 .grad{background:linear-gradient(90deg,#A79FFF,#FF6584);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:#B9BDD6;font-size:1.12rem;max-width:36rem;line-height:2;margin-bottom:.4rem}
+.hero-btns{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2rem;border-radius:100px;font-weight:800;font-size:1rem;text-decoration:none;transition:.3s;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 12px 32px rgba(108,99,255,.5)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(108,99,255,.6)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:2.8rem;margin-top:2.4rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stat-num{font-size:2.05rem;font-weight:900;color:#fff}
+.hero-stat-label{font-size:.88rem;color:#B9BDD6;letter-spacing:.3px;font-weight:600}
+/* phone mockup */
+.phone-wrap{display:flex;justify-content:center;perspective:1200px}
+.phone{width:min(300px,78vw);aspect-ratio:9/19;background:#0B0D1F;border-radius:44px;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 10px #1c1f3d,0 0 80px rgba(108,99,255,.35);padding:1.2rem;position:relative;transform:rotateY(-10deg) rotateX(4deg)}
+.timer-ring{width:200px;height:200px;margin:1.4rem auto;border-radius:50%;background:conic-gradient(var(--primary) 0 72%,rgba(255,255,255,.1) 72% 100%);display:grid;place-items:center;animation:spinGlow 6s ease-in-out infinite alternate}
+.timer-inner{width:164px;height:164px;border-radius:50%;background:#141736;display:grid;place-items:center;text-align:center}
+.timer-inner b{font-size:2rem;color:#fff}
+.timer-inner small{color:#9AA2B8}
+@keyframes spinGlow{from{box-shadow:0 0 30px rgba(108,99,255,.35)}to{box-shadow:0 0 70px rgba(108,99,255,.7)}}
+.chip-row{display:flex;gap:.5rem;justify-content:center;margin:.8rem 0}
+.chip{font-size:.75rem;font-weight:800;padding:.3rem .9rem;border-radius:100px;background:rgba(255,255,255,.08);color:#C9CCEA}
+.chip.on{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+.mock-bar{height:12px;border-radius:8px;background:rgba(255,255,255,.09);margin:.55rem .4rem}
+.mock-bar.short{width:60%}
+/* sections */
+section{padding:5rem 5vw}
+.sec-tag{display:inline-block;font-weight:900;color:var(--primary);background:rgba(108,99,255,.1);padding:.3rem 1.1rem;border-radius:100px;font-size:.85rem;margin-bottom:.8rem}
+.sec-title{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:900;margin-bottom:.6rem}
+.sec-sub{color:var(--muted);max-width:44rem;margin-bottom:2.4rem}
+/* services grid */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.service-card{--acc:var(--primary);position:relative;overflow:hidden;background:var(--bg-light);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem 1.35rem;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s,border-color .38s}
+.service-card::after{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#fff));transform:scaleX(.35);transform-origin:right;opacity:.55;transition:opacity .38s,transform .38s}
+.service-card:hover,.service-card:focus-visible{transform:translateY(-8px);border-color:color-mix(in srgb,var(--acc) 45%,var(--border));box-shadow:0 24px 52px color-mix(in srgb,var(--acc) 28%,transparent)}
+.service-card:hover::after,.service-card:focus-visible::after{opacity:1;transform:scaleX(1)}
+.service-card .ico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent);transition:transform .38s cubic-bezier(.22,1,.36,1),background .38s}
+.service-card .ico svg{width:27px;height:27px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-card:hover .ico,.service-card:focus-visible .ico{transform:translateY(-3px) scale(1.08) rotate(-5deg);background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.service-card h3{margin:.85rem 0 .35rem;font-size:1.06rem}
+.service-card p{color:var(--muted);font-size:.92rem}
+.ic{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.14em;margin-inline-end:.45rem;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ic-fill{fill:currentColor;stroke:none}
+.season-card .ic,.area-city .ic,.spec .ic{color:var(--acc,currentColor)}
+.season-card:hover .ic,.area-city:hover .ic,.spec:hover .ic{transform:translateY(-2px) scale(1.12)}
+.step-num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--acc,#6C63FF),color-mix(in srgb,var(--acc,#6C63FF) 70%,#000));box-shadow:0 10px 22px color-mix(in srgb,var(--acc,#6C63FF) 40%,transparent)}
+.prepare-card h3{display:flex;align-items:center;gap:.6rem}
+.pico{width:62px;height:62px;margin:0 auto .8rem;border-radius:18px;display:grid;place-items:center;color:var(--acc,var(--primary));background:color-mix(in srgb,var(--acc,var(--primary)) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc,var(--primary)) 22%,transparent);transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s}
+.pico svg{width:30px;height:30px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.price-card:hover .pico{transform:translateY(-3px) scale(1.08) rotate(-4deg);background:color-mix(in srgb,var(--acc,var(--primary)) 18%,transparent)}
+.btn svg{width:1.05em;height:1.05em;flex:none;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+a.service-card,a.season-card,a.area-city{color:inherit;text-decoration:none;cursor:pointer}
+a.service-card:focus-visible,a.season-card:focus-visible,a.area-city:focus-visible{outline:2px solid var(--acc,var(--primary));outline-offset:3px}
+/* modes navy */
+.modes{background:linear-gradient(180deg,#141736,#0E1020);color:#fff}
+.modes .sec-sub{color:#9AA2B8}
+.season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.season-card{--acc:#6C63FF;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.6rem;backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,border-color .35s,box-shadow .35s}
+.season-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.09);border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 18px 44px color-mix(in srgb,var(--acc) 30%,transparent)}
+.season-card h3{margin-bottom:.4rem}
+.season-card p{color:#B9BDD6;font-size:.92rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;padding:.15rem .8rem;border-radius:100px;margin-top:.7rem}
+/* showcase */
+.facility-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
+.spec{background:var(--bg-light);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem}
+.spec b{display:block}
+.spec small{color:var(--muted)}
+.feat-list{list-style:none;margin-top:1.2rem;display:grid;gap:.55rem}
+.feat-list li::before{content:'✓ ';color:var(--success);font-weight:900}
+/* pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;max-width:62rem;margin:0 auto}
+.price-card{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:2rem 1.6rem;text-align:center;transition:.35s;position:relative}
+.price-card.hot{border-color:var(--primary);box-shadow:0 24px 60px rgba(108,99,255,.22);transform:scale(1.03)}
+.price-card:hover{transform:translateY(-6px)}
+.price-card .amount{font-size:2.2rem;font-weight:900;color:var(--primary-dark)}
+.price-card ul{list-style:none;margin:1.2rem 0;display:grid;gap:.5rem;color:#4A5268;font-size:.94rem}
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.g-card{border-radius:16px;padding:1.8rem 1.2rem;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;transition:.35s;cursor:pointer}
+.g-card:hover{transform:scale(1.03)}
+.g-card small{opacity:.85}
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.testi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem}
+.stars{color:#FFB300;letter-spacing:2px}
+/* prepare navy */
+.prepare{background:linear-gradient(180deg,#0E1020,#1A1D3A);color:#fff}
+.prepare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.prepare-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.6rem}
+.prepare-card ul{list-style:none;margin-top:.8rem;display:grid;gap:.5rem;color:#C9CCEA;font-size:.93rem}
+/* use cases */
+.area-cities{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.area-city{--acc:var(--primary);background:var(--bg-light);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s,border-color .32s}
+.area-city:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 50%,var(--border));box-shadow:0 18px 44px color-mix(in srgb,var(--acc) 26%,transparent)}
+.area-city .time{font-size:.78rem;font-weight:800;color:var(--primary)}
+/* faq */
+.faq-list{max-width:56rem;margin:0 auto;display:grid;gap:.8rem}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;font-family:inherit;font-weight:800;font-size:1rem;padding:1.1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--text)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:#4A5268;padding:0 1.4rem}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.2rem}
+/* cta */
+.cta-banner{background:linear-gradient(135deg,#6C63FF,#4E4BC8 55%,#FF6584 130%);border-radius:28px;color:#fff;padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'🍅';position:absolute;font-size:12rem;opacity:.12;left:-2rem;top:-2rem;transform:rotate(-15deg)}
+footer{background:#0B0D1F;color:#9AA2B8;padding:2.5rem 5vw;text-align:center}
+footer a{color:#C9CCEA;text-decoration:none;margin:0 .6rem}
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px)}
+.no-gsap .reveal{opacity:1;transform:none}
+/* dhikr */
+.dhikr{background:radial-gradient(900px 420px at 85% 0%,rgba(52,168,83,.16),transparent),linear-gradient(180deg,#101425,#0E1020);color:#fff}
+.dhikr .sec-sub{color:#9AA2B8}
+.dhikr-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:center}
+.dhikr-list{list-style:none;margin-top:1.4rem;display:grid;gap:.9rem}
+.dhikr-list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.9rem 1.1rem;font-size:.94rem;color:#D5D8EC}
+.dhikr-list li b{color:#fff}
+.dhikr-chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.2rem}
+.dchip{font-weight:800;font-size:.88rem;padding:.45rem 1.1rem;border-radius:100px;border:1px solid rgba(52,168,83,.5);background:rgba(52,168,83,.1);color:#C9F2D4;cursor:pointer;transition:.25s;font-family:inherit}
+.dchip.on,.dchip:hover{background:linear-gradient(135deg,#34A853,#1E8E3E);color:#fff;box-shadow:0 8px 22px rgba(52,168,83,.4)}
+.tasbeeh-ring{width:220px;height:220px;margin:1.2rem auto;border-radius:50%;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tasbeeh-ring:active{transform:scale(.96)}
+.tasbeeh-inner{width:180px;height:180px;border-radius:50%;background:#141736;display:grid;place-items:center;text-align:center;padding:0 1rem}
+.tasbeeh-inner b{font-size:2.6rem;color:#fff;line-height:1.1}
+.tasbeeh-inner small{color:#9AA2B8;font-size:.8rem}
+.tasbeeh-dhikr{font-weight:900;font-size:1.15rem;color:#fff;background:rgba(52,168,83,.14);border:1px solid rgba(52,168,83,.45);padding:.35rem 1.3rem;border-radius:100px;display:inline-block}
+.live-pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.05);border:1px solid rgba(52,168,83,.3);border-radius:20px;padding:.3rem .9rem;margin-top:.25rem}
+.live-pill .lp-ico{color:#34A853;font-size:.85rem;line-height:1}
+.live-pill b{font-size:.9rem;font-weight:800;letter-spacing:.5px;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.live-pill small{font-size:.62rem;color:#9AA2B8}
+.live-pill{transition:border-color .3s,background .3s}
+.live-pill.on{border-color:#34A853;background:rgba(52,168,83,.14)}
+.live-pill.on b{color:#7BD88F}
+.goal-pop{animation:goalPop .7s ease}
+@keyframes goalPop{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* dhikr projects */
+.dproj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+.dproj{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem;transition:.3s}
+.dproj:hover{transform:translateY(-6px);border-color:rgba(52,168,83,.5)}
+.dproj .goal{font-weight:900;color:#7BD88F}
+.dproj p{color:#B9BDD6;font-size:.9rem;margin-top:.4rem}
+/* quotes rotator */
+.quotes{background:var(--surface);text-align:center}
+.quote-card{max-width:52rem;margin:2rem auto 0;background:linear-gradient(180deg,#fff,#F6F4FF);border:1px solid var(--border);border-radius:26px;padding:3rem 2.2rem;min-height:300px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 60px rgba(108,99,255,.1);position:relative;overflow:hidden}
+.quote-card::before{content:'\201C';position:absolute;top:-1.5rem;right:1.5rem;font-size:9rem;color:rgba(108,99,255,.1);font-family:serif}
+#quoteText{font-size:clamp(1.2rem,2.6vw,1.8rem);font-weight:800;line-height:2}
+#quoteSource{margin-top:1rem;color:var(--primary-dark);font-weight:800}
+#quoteCat{display:inline-block;margin:0 auto;font-size:.75rem;font-weight:800;background:rgba(52,168,83,.12);color:#1E8E3E;padding:.25rem 1rem;border-radius:100px;margin-bottom:1rem}
+.quote-dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.4rem}
+.qdot{width:10px;height:10px;border-radius:50%;background:#D5D9E5;cursor:pointer;transition:.3s}
+.qdot.on{background:var(--primary);transform:scale(1.3)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:56rem;margin:2rem auto 0}@media(max-width:768px){.contact-grid{grid-template-columns:1fr;max-width:24rem}}
+.contact-card{background:var(--bg-light);border:1px solid var(--border);border-radius:22px;padding:1.8rem 1.4rem;text-align:center;transition:.3s;box-shadow:0 12px 30px rgba(108,99,255,.08)}
+.contact-card:hover{transform:translateY(-4px);box-shadow:0 20px 46px rgba(108,99,255,.16)}
+.contact-card .contact-ico{width:62px;height:62px;margin:0 auto;border-radius:17px;display:grid;place-items:center;color:var(--acc,var(--primary));background:color-mix(in srgb,var(--acc,var(--primary)) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc,var(--primary)) 22%,transparent);transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,box-shadow .35s;text-decoration:none;cursor:pointer}
+.contact-card .contact-ico:focus-visible{outline:3px solid color-mix(in srgb,var(--acc,var(--primary)) 55%,transparent);outline-offset:3px}
+.contact-card .contact-ico:hover{background:color-mix(in srgb,var(--acc,var(--primary)) 20%,transparent)}
+.contact-card .contact-ico svg{width:30px;height:30px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.contact-card:hover .contact-ico{transform:translateY(-3px) scale(1.08);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.contact-card h3{margin:.55rem 0 .15rem;font-size:1.05rem;font-weight:800}
+.contact-card p{margin:0;font-size:.82rem;color:var(--text-light);opacity:.85}
+.contact-card a:not(.contact-ico){display:block;margin-top:.7rem;color:var(--primary-dark);font-weight:800;text-decoration:none;font-size:.95rem;word-break:break-all}
+.contact-card a:not(.contact-ico):hover{text-decoration:underline}
+@media (max-width:1024px){.dhikr-grid{grid-template-columns:1fr}.dproj-grid{grid-template-columns:1fr}.services-grid,.season-grid,.gallery-grid,.area-cities{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1.05fr .95fr;gap:2rem;padding:8rem 4vw 4rem}.hero-btns,.hero-stats{justify-content:flex-start}.phone{transform:none}.facility-grid{grid-template-columns:1fr}.pricing-grid,.testi-grid,.prepare-grid{grid-template-columns:1fr}.nav-links{display:none}.nav-links.open{display:flex;position:fixed;inset:0;background:#0E1020;flex-direction:column;justify-content:center;font-size:1.4rem}.nav-links.open a{color:#fff}.mobile-toggle{display:flex}}
+@media (max-width:720px){.hero{grid-template-columns:1fr;grid-template-areas:"text" "phone";text-align:center;padding:7rem 5vw 3.5rem}.hero p.sub{margin:0 auto}.hero-btns,.hero-stats{justify-content:center}}
+@media (max-width:768px){
+.hero h1{margin-bottom:1rem}
+.hero-stats{gap:1.5rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;padding-top:1.5rem}
+.hero-stat-num{font-size:1.5rem}
+.hero-stat-label{font-size:.65rem;letter-spacing:.5px}
+.services-grid,.season-grid,.gallery-grid,.area-cities{grid-template-columns:1fr}
+section{padding:3.2rem 5vw}
+}
+/* ── Million-dollar upgrade: theme system + premium details ── */
+:root{--list:#4A5268;--text-light:#4A5268}
+[data-theme="dark"]{--bg-light:#0B0D1F;--surface:#161A36;--text:#EDEFFF;--muted:#9AA2B8;--border:#2A2E4F;--list:#C9CCEA;--text-light:#C9CCEA;--navy:#EDEFFF}
+::selection{background:rgba(108,99,255,.35)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg-light)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--accent));border-radius:8px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.service-card:hover,.service-card:focus-visible{transform:none}.service-card:hover .ico,.service-card:focus-visible .ico{transform:none}}
+#download,#faq,#testimonials,.quotes{background:var(--surface)}
+.quote-card{background:linear-gradient(180deg,var(--surface),rgba(108,99,255,.07))}
+.faq-a,.price-card ul{color:var(--list)}
+[data-theme="dark"] .price-card .amount{color:#A79FFF}
+[data-theme="dark"] .nav.scrolled{background:rgba(11,13,31,.88);box-shadow:0 6px 30px rgba(0,0,0,.4)}
+[data-theme="dark"] .nav.scrolled .nav-links a{color:#EDEFFF}
+[data-theme="dark"] .nav.scrolled .nav-logo{color:#fff;text-shadow:none}
+[data-theme="dark"] .nav.scrolled .mobile-toggle span{background:#fff}
+.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:1.15rem;cursor:pointer;transition:.3s;backdrop-filter:blur(8px)}
+.theme-btn:hover{transform:rotate(15deg) scale(1.08)}
+.nav.scrolled .theme-btn{background:rgba(14,16,32,.06);border-color:var(--border);color:var(--navy)}
+[data-theme="dark"] .nav.scrolled .theme-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.rm .reveal{opacity:1!important;transform:none!important}
+.mq{background:linear-gradient(180deg,#0E1020,#141736);border-top:1px solid rgba(232,217,168,.25);border-bottom:1px solid rgba(232,217,168,.25);overflow:hidden;direction:ltr;padding:.9rem 0}
+.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-track span{color:#E8D9A8;font-weight:800;font-size:1rem;padding:0 1.4rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+#stickyCta{position:fixed;bottom:0;right:0;left:0;z-index:90;display:none;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;text-align:center;font-weight:900;padding:.95rem;text-decoration:none;transform:translateY(110%);transition:transform .35s;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#stickyCta.show{transform:none}
+@media(max-width:768px){#stickyCta.show{display:block}}
+#toTop{position:fixed;bottom:5.2rem;left:1.1rem;z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--primary);font-size:1.3rem;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+#toTop.show{opacity:1;pointer-events:auto}
+@media(min-width:769px){#toTop{bottom:1.4rem}}
+.hero-glow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.ver{display:inline-block;background:rgba(108,99,255,.15);border:1px solid rgba(139,131,255,.4);color:#4E4BC8;font-size:.72rem;font-weight:800;padding:.1rem .7rem;border-radius:100px}
+[data-theme="dark"] .ver{color:#B9B4FF}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);left:-80px;transform:skewX(-20deg);transition:left .6s}
+.btn-primary:hover::after{left:130%}
+/* ── Full consistent theming: light = all light, dark = all dark ── */
+:root{--band-bg:linear-gradient(180deg,#EAF0FF,#F4F5F9);--dhikr-bg:radial-gradient(900px 420px at 85% 0%,rgba(52,168,83,.16),transparent),linear-gradient(180deg,#EAFBF0,#F4F5F9);--band-title:#1F2430;--band-sub:#5A6280;--card2-bg:#fff;--card2-border:#E4E7EF;--hero-bg:radial-gradient(1000px 500px at 80% -5%,rgba(108,99,255,.16),transparent),radial-gradient(800px 500px at 10% 110%,rgba(255,101,132,.1),transparent),linear-gradient(180deg,#EDEFFB,#F4F5F9 70%);--hero-tx:#1F2430;--hero-sub:#5A6280;--hero-badge-bg:rgba(108,99,255,.08);--hero-badge-border:rgba(108,99,255,.28);--hero-badge-tx:#4E4BC8;--hero-stat-border:rgba(14,16,32,.12);--navlink:#1F2430;--ghost-bg:rgba(14,16,32,.05);--ghost-tx:#1F2430;--ghost-border:rgba(14,16,32,.2);--ghost-hover:rgba(14,16,32,.1);--foot-bg:#E9ECF5;--foot-tx:#5A6280;--foot-link:#4E4BC8;--mq-bg:linear-gradient(180deg,#FFF8E6,#FFF1D2);--goldtx:#8a6d1a;--goalgreen:#1E8E3E;--dchip-bg:rgba(52,168,83,.08);--dchip-border:rgba(52,168,83,.45);--dchip-tx:#1E7A38}
+[data-theme="dark"]{--band-bg:linear-gradient(180deg,#141736,#0E1020);--dhikr-bg:radial-gradient(900px 420px at 85% 0%,rgba(52,168,83,.16),transparent),linear-gradient(180deg,#101425,#0E1020);--band-title:#fff;--band-sub:#9AA2B8;--card2-bg:rgba(255,255,255,.05);--card2-border:rgba(255,255,255,.12);--hero-bg:radial-gradient(1000px 500px at 80% -5%,rgba(108,99,255,.45),transparent),radial-gradient(800px 500px at 10% 110%,rgba(255,101,132,.28),transparent),linear-gradient(180deg,#141736,#0E1020 70%);--hero-tx:#fff;--hero-sub:#B9BDD6;--hero-badge-bg:rgba(255,255,255,.08);--hero-badge-border:rgba(255,255,255,.16);--hero-badge-tx:#D9D7FF;--hero-stat-border:rgba(255,255,255,.12);--navlink:rgba(255,255,255,.85);--ghost-bg:rgba(255,255,255,.08);--ghost-tx:#fff;--ghost-border:rgba(255,255,255,.2);--ghost-hover:rgba(255,255,255,.16);--foot-bg:#0B0D1F;--foot-tx:#9AA2B8;--foot-link:#C9CCEA;--mq-bg:linear-gradient(180deg,#0E1020,#141736);--goldtx:#E8D9A8;--goalgreen:#7BD88F;--dchip-bg:rgba(52,168,83,.1);--dchip-border:rgba(52,168,83,.5);--dchip-tx:#C9F2D4}
+.hero{background:var(--hero-bg);color:var(--hero-tx)}
+.hero-badge{background:var(--hero-badge-bg);border-color:var(--hero-badge-border);color:var(--hero-badge-tx)}
+.hero p.sub{color:var(--hero-sub)}
+.hero-stats{border-top-color:var(--hero-stat-border)}
+.hero-stat-num{color:var(--hero-tx)}
+.hero-stat-label{color:var(--hero-sub)}
+.nav-links a{color:var(--navlink)}
+.nav-links a:hover{color:var(--primary)}
+.nav-logo{color:var(--hero-tx);text-shadow:none}
+[data-theme="dark"] .nav-logo{text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.nav-logo span{color:var(--primary)}
+[data-theme="dark"] .nav-logo span{color:var(--primary-light)}
+.mobile-toggle span{background:var(--navlink)}
+.btn-ghost{background:var(--ghost-bg);color:var(--ghost-tx);border-color:var(--ghost-border)}
+.btn-ghost:hover{background:var(--ghost-hover);transform:translateY(-3px)}
+.theme-btn{background:var(--ghost-bg);border-color:var(--ghost-border);color:var(--ghost-tx)}
+.dhikr{background:var(--dhikr-bg);color:var(--band-title)}
+.dhikr .sec-sub{color:var(--band-sub)}
+.dhikr-list li{background:var(--card2-bg);border-color:var(--card2-border);color:var(--band-sub)}
+.dhikr-list li b{color:var(--band-title)}
+.dchip{background:var(--dchip-bg);border-color:var(--dchip-border);color:var(--dchip-tx)}
+.modes{background:var(--band-bg);color:var(--band-title)}
+.modes .sec-sub{color:var(--band-sub)}
+.season-card{background:var(--card2-bg);border-color:var(--card2-border)}
+.season-card p{color:var(--band-sub)}
+.season-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,16,32,.1)}
+.prepare{background:var(--band-bg);color:var(--band-title)}
+.prepare-card{background:var(--card2-bg);border-color:var(--card2-border)}
+.prepare-card ul{color:var(--band-sub)}
+.dproj{background:var(--card2-bg);border-color:var(--card2-border)}
+.dproj .goal{color:var(--goalgreen)}
+.dproj p{color:var(--band-sub)}
+#update{background:var(--band-bg);color:var(--band-title)}
+footer{background:var(--foot-bg);color:var(--foot-tx)}
+footer a{color:var(--foot-link)}
+.mq{background:var(--mq-bg)}
+.mq-track span{color:var(--goldtx)}
+[data-theme="dark"] .sec-tag{color:#A79FFF}
+[data-theme="dark"] .area-city .time{color:#A79FFF}
+[data-theme="dark"] .contact-card a:not(.contact-ico),[data-theme="dark"] #quoteSource{color:#A79FFF}
+[data-theme="dark"] #quoteCat{color:#7BD88F}
+.trust-row{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;font-size:.85rem;font-weight:800;color:var(--hero-sub)}
+.trust-row i{color:#34A853;font-style:normal;margin-left:.3rem}
+.trust-note{display:inline-block;margin-top:.8rem;font-size:.82rem;color:var(--muted);background:rgba(108,99,255,.08);border:1px dashed rgba(108,99,255,.45);padding:.35rem 1.1rem;border-radius:100px}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#preloader{display:none!important}</style></noscript>
+</head>
+<body>
+<div id="scrollBar" aria-hidden="true"></div>
+<div id="preloader" aria-hidden="true">
+  <div style="display:grid;place-items:center;text-align:center">
+    <div class="preload-logo"><img src="images/icon.svg" alt=""></div>
+    <div class="preload-bar"><div class="preload-progress" id="preloadProgress"></div></div>
+    <div class="preload-text">لسانك رطب بذِكر الله… جاري تجهيز السبحة 📿</div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#top"><img src="images/icon.svg" alt="Pomodoro Pro — سبحة الذكر"> Pomodoro <span>Pro</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#dhikr">الذِّكر 📿</a><a href="#quotes">اقتباسات</a><a href="#features">المزايا</a><a href="#update">الجديد 🆕</a><a href="#download">تحميل</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a>
+    <a class="nav-cta" href="https://amr-2155.github.io/pomodoro-pro/" target="_blank" rel="noopener">جرّب الآن مجاناً</a>
+  </div>
+  <button class="theme-btn" id="themeBtn" aria-label="تبديل المظهر">🌙</button>
+  <button class="mobile-toggle" id="menuBtn" aria-label="القائمة"><span></span><span></span><span></span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="parallax" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:0"><span class="layer-1">📿</span><span class="layer-2">⏱️</span><span class="layer-3">✦</span></div>
+  <div>
+    <span class="hero-badge">📿 صُنع للذِّكر أولاً • 🆕 العدّ بصوتك «سبحان الله» يعدّلك وحده • مجاني 100%</span>
+    <h1>لسانك رطب بذِكر الله…<br><span class="grad">ووقتك محسوب ⏱️</span></h1>
+    <p class="sub">Pomodoro Pro سبحتك الذكية ورفيق وردك اليومي: عدّاد استغفار وصلاة على النبي ﷺ بهدف وحلقة تقدّم، وقتول «سبحان الله» بصوتك وعدّادك يعدّل وحده، مع مشاريع أذكار وآيات وأحاديث تظهر حسب مشروعك — ومؤقت بومودورو وإحصائيات لكل جلساتك.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#dhikr">📿 جرّب السبحة الآن</a>
+      <a class="btn btn-ghost" href="https://amr-2155.github.io/pomodoro-pro/" target="_blank" rel="noopener">🚀 افتح التطبيق</a>
+    </div>
+    <div class="trust-row"><span><i>✓</i> بدون حساب</span><span><i>✓</i> بدون إعلانات</span><span><i>✓</i> يعمل أوفلاين</span><span><i>✓</i> مفتوح المصدر</span></div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num" data-count="6">6</div><div class="hero-stat-label">أذكار جاهزة</div></div>
+      <div><div class="hero-stat-num"><span data-count="1000">1000</span>+</div><div class="hero-stat-label">هدف سبحة قابل للضبط</div></div>
+      <div><div class="hero-stat-num"><span data-count="2">2</span> لغات</div><div class="hero-stat-label">عربي + إنجليزي RTL</div></div>
+      <div><div class="hero-stat-num">0$</div><div class="hero-stat-label">مجاني ومفتوح المصدر</div></div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone" id="phoneTilt" style="box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 10px #1c1f3d,0 0 80px rgba(52,168,83,.35)">
+      <div class="chip-row"><span class="chip">تايمر</span><span class="chip on" style="background:linear-gradient(135deg,#34A853,#1E8E3E)">سبحة 📿</span></div>
+      <div style="text-align:center"><span class="tasbeeh-dhikr" id="heroDhikr">أستغفر الله</span></div>
+      <div class="tasbeeh-ring" id="heroTasbeeh" style="width:190px;height:190px;background:conic-gradient(#34A853 0 34%,rgba(255,255,255,.1) 34% 100%)"><div class="tasbeeh-inner" style="width:154px;height:154px"><div><b id="heroCount">347</b><br><small>من هدف 1000 • اضغط!</small></div></div></div>
+      <div class="chip-row"><span class="chip">⏱ 04:12</span><span class="chip">🎙️ يُعدّ بالصوت</span><span class="chip">🎯 1000</span><span class="chip">📁 استغفار</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track"><span>أستغفر الله ✦ سبحان الله ✦ الحمد لله ✦ الله أكبر ✦ لا إله إلا الله ✦ اللهم صلِّ على محمد ﷺ ✦&nbsp;</span><span>أستغفر الله ✦ سبحان الله ✦ الحمد لله ✦ الله أكبر ✦ لا إله إلا الله ✦ اللهم صلِّ على محمد ﷺ ✦&nbsp;</span></div></div>
+
+<section class="dhikr" id="dhikr">
+  <div class="dhikr-grid">
+    <div class="reveal">
+      <span class="sec-tag">📿 السبحة الذكية — قلب التطبيق</span>
+      <h2 class="sec-title" style="color:#fff">التطبيق اتعمل عشان ذِكرك…<br>الاستغفار والصلاة على النبي ﷺ</h2>
+      <p class="sec-sub">دائرة سبحة حقيقية زي اللي في التطبيق بالظبط: دوس بإيدك تعدّ، وكل لمسة باهتزاز تأكيدي، ولو قفلت التطبيق ورجعت تلاقي عدّك محفوظ ومكمل.</p>
+      <ul class="dhikr-list">
+        <li>📿 <b>6 أذكار جاهزة:</b> أستغفر الله، اللهم صلِّ على محمد ﷺ، سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله</li>
+        <li>🎯 <b>هدف لكل مشروع:</b> حدد 100 أو 1000 أو 10,000 — الحلقة الخضراء تمتلئ وتحتفل ببلوغ الهدف باهتزاز مميز</li>
+        <li>⏱️ <b>الوقت محسوب مع العدّ:</b> كل جلسة تسبيح تُحفظ بعدد التكرارات <b>والمدة المستغرقة</b> — مش عدّاد وخلاص</li>
+        <li>📊 <b>إحصائيات الذِكر:</b> تسبيحات اليوم وإجمالي كل الأيام يظهروا في الإحصائيات وسجل الجلسات</li>
+        <li>👆 <b>ضغطة مطوّلة = الهدف:</b> اضغط مطولاً على الدائرة لتغيير الهدف في أي وقت</li>
+        <li>🧮 <b>حاسبة الذكر والوقت:</b> قدّر مدة وردك أو عدد تكراراته حسب سرعتك، وقِس سرعتك الفعلية بالعدّ — وهي تحت المؤقت على بُعد تمريرة واحدة</li>
+        <li>🎙️ <b>عِدّ بصوتك — شغّال على طول:</b> قل «سبحان الله» أو أي ذكر من الستة والتطبيق يعدّ تلقائيًا — يفصل بجملة جديدة بعد كل تكرار بدل ما يقف، ويعيد تشغيل المايك لوحده لو اتقطع. من غير ما يكتب الذكر على الشاشة: بتظهر «✓ +N» والعدّاد هو اللي بيتحرك. يعمل في متصفحك (Chrome/Edge) وفي تطبيق أندرويد (يلزم السماح للميكروفون)</li>
+      </ul>
+      <div class="dhikr-chips" id="demoChips">
+        <button class="dchip on">أستغفر الله</button>
+        <button class="dchip">اللهم صلِّ على محمد ﷺ</button>
+        <button class="dchip">سبحان الله</button>
+        <button class="dchip">الحمد لله</button>
+        <button class="dchip">الله أكبر</button>
+        <button class="dchip">لا إله إلا الله</button>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center">
+      <div class="phone" style="transform:none;margin:0 auto;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 10px #1c1f3d,0 0 80px rgba(52,168,83,.35)">
+        <div style="font-size:.75rem;font-weight:800;letter-spacing:2px;color:#7BD88F">السبحة</div>
+        <div style="margin:.6rem 0"><span class="tasbeeh-dhikr" id="demoDhikr">أستغفر الله</span></div>
+        <div class="chip-row"><span class="chip">📁 استغفار</span></div>
+        <div class="live-pill"><span class="lp-ico">⏱</span><b id="demoTime">00:00</b><small>الوقت</small></div>
+        <div class="tasbeeh-ring" id="demoRing" role="button" tabindex="0" aria-label="دوس أو Enter للعدّ" title="دوس للعدّ"><div class="tasbeeh-inner"><div><b id="demoCount">0</b><br><small>من هدف <span id="demoGoal">100</span></small></div></div></div>
+        <div class="chip-row"><span class="chip" id="demoReset">↺ تصفير</span><span class="chip" id="demoGoalBtn">🎯 الهدف: 100</span></div>
+        <p style="color:#7BD88F;font-size:.8rem;margin-top:.4rem">👆 دوس على الدائرة وجرّب العدّ بنفسك</p>
+      </div>
+    </div>
+  </div>
+  <div class="dproj-grid">
+    <div class="dproj reveal"><div style="font-size:1.8rem">📿</div><h3 style="color:#fff">مشروع: استغفار</h3><div class="goal">الهدف: 10,000 • اليوم: <span data-count="1250">1250</span></div><p>وردك اليومي من الاستغفار بهدف كبير وحلقة تقدّم، وآيات التوبة تظهر لك أثناء الجلسة.</p></div>
+    <div class="dproj reveal"><div style="font-size:1.8rem">🤲</div><h3 style="color:#fff">مشروع: صلاة على النبي ﷺ</h3><div class="goal">الهدف: 1,000 يومياً</div><p>ألف صلاة على النبي ﷺ كل يوم بعدّاد واهتزاز، وإحصائية يومية تشجعك على المواصلة.</p></div>
+    <div class="dproj reveal"><div style="font-size:1.8rem">📖</div><h3 style="color:#fff">مشروع: ورد قرآني</h3><div class="goal">مؤقت 25 دقيقة × 4 جلسات</div><p>اقرأ وردك بجلسات بومودورو، والاقتباسات القرآنية تتبدل قدامك كل 5 ثوانٍ للتدبر.</p></div>
+  </div>
+</section>
+
+<section class="quotes" id="quotes">
+  <span class="sec-tag">💬 من مكتبة التطبيق الحقيقية</span>
+  <h2 class="sec-title reveal">آية وحديث… يتبدلوا كل 5 ثوانٍ</h2>
+  <p class="sec-sub reveal" style="margin:0 auto">نفس المكتبة اللي جوه التطبيق: آيات قرآنية وأحاديث صحيحة مصنفة (استغفار، أذكار، قرآن، صلاة) — والتطبيق بيعرض لك المناسب لموضوع مشروعك تلقائياً.</p>
+  <div class="quote-card reveal" id="quoteCard">
+    <span id="quoteCat">الأذكار والدعاء</span>
+    <p id="quoteText">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+    <div id="quoteSource">الرعد: 28</div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </div>
+</section>
+
+<section id="features">
+  <span class="sec-tag">⚡ المزايا</span>
+  <h2 class="sec-title reveal">ذِكر وإنتاجية… في تطبيق واحد</h2>
+  <p class="sec-sub reveal">مبني بـ Flutter — سريع، خفيف، ويعمل على الويب (PWA) والأندرويد. بياناتك محلية 100%.</p>
+  <div class="services-grid">
+    <a class="service-card reveal" style="--acc:#34A853" href="#dhikr" aria-label="سبحة ذكية بعدّاد وهدف"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>سبحة ذكية بعدّاد وهدف</h3><p>6 أذكار، عدّ باللمس مع اهتزاز، هدف وحلقة تقدّم، وحفظ العدد والمدة لكل جلسة.</p></a>
+    <a class="service-card reveal" style="--acc:#F43F5E" href="#dhikr" aria-label="العدّ بالصوت"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div><h3>عِدّ بصوتك</h3><p>«سبحان الله» بصوتك وعدّادك يعدّل وحده — بدون لمس الشاشة، يعمل على الويب (Chrome/Edge) وأندرويد.</p></a>
+    <a class="service-card reveal" style="--acc:#6C63FF" href="#modes" aria-label="مؤقت بومودورو مرن"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg></div><h3>مؤقت بومودورو مرن</h3><p>تركيز / راحة قصيرة / راحة طويلة + ستوب ووتش، مدد قابلة للتخصيص واختصارات كيبورد.</p></a>
+    <a class="service-card reveal" style="--acc:#FF9800" href="#showcase" aria-label="مشاريع للذكر والشغل"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></div><h3>مشاريع (للذِكر والشغل)</h3><p>مشروع «استغفار» بهدف 10,000 جنب مشروع شغلك — أيقونات وألوان وتقدّم لكل مشروع.</p></a>
+    <a class="service-card reveal" style="--acc:#00BCD4" href="#showcase" aria-label="مهام وبومودورو متوقع"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>مهام وبومودورو متوقع</h3><p>قائمة مهام بعدد البومودورو المقدّر والمنجز لكل مهمة مع حفظ تلقائي.</p></a>
+    <a class="service-card reveal" style="--acc:#FF6584" href="#showcase" aria-label="إحصائيات ذكية"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>إحصائيات ذكية</h3><p>رسوم يومية وأسبوعية وشهرية (fl_chart) وهدف يومي وفاصل راحة طويلة قابل للضبط.</p></a>
+    <a class="service-card reveal" style="--acc:#9C27B0" href="#gallery" aria-label="وضع ليلي فاخر"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div><h3>وضع ليلي فاخر</h3><p>ثيم داكن #0E1020 مريح للعين + فاتح نهاري، يتبع النظام أو يدوي.</p></a>
+    <a class="service-card reveal" style="--acc:#2196F3" href="#gallery" aria-label="أصوات محيطية"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div><h3>أصوات محيطية</h3><p>مطر، غابة، محيط، مقهى، ضوضاء بيضاء + تكتكة وجرس انتهاء حقيقي.</p></a>
+    <a class="service-card reveal" style="--acc:#009688" href="#faq" aria-label="يعمل في الخلفية"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a5 5 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div><h3>يعمل في الخلفية</h3><p>على أندرويد: إشعار دقيق يشتغل حتى لو قفلت التطبيق + تنبيهات ويب.</p></a>
+    <a class="service-card reveal" style="--acc:#E91E63" href="#download" aria-label="نسخ واستيراد JSON وتصدير CSV وتثبيت PWA"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div><h3>نسخ + CSV + PWA</h3><p>تصدير JSON واستيراد، تصدير CSV للجلسات والمهام، وتثبيت كتطبيق يعمل أوفلاين.</p></a>
+  </div>
+</section>
+
+<section class="modes" id="modes">
+  <span class="sec-tag">🔄 الأوضاع الأربعة</span>
+  <h2 class="sec-title reveal">إيقاع عمل يناسب عقلك</h2>
+  <p class="sec-sub reveal">دورة البومودورو الكلاسيكية مضبوطة علمياً للحفاظ على التركيز العميق بدون احتراق.</p>
+  <div class="season-grid">
+    <a class="season-card reveal" style="--acc:#6C63FF" href="#download" aria-label="وضع التركيز 25 دقيقة"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>تركيز — 25 دقيقة</h3><p>جلسة عمل عميق واحدة بدون مشتتات مع شاشة انغماس كاملة ومؤقت دائري.</p><span class="pill" style="background:#6C63FF;color:#fff">الأكثر استخداماً</span></a>
+    <a class="season-card reveal" style="--acc:#34A853" href="#download" aria-label="راحة قصيرة 5 دقائق"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>راحة قصيرة — 5 دقائق</h3><p>استراحة خفيفة بين الجلسات: ماء، تمدد، نظرة بعيدة. يعود عقلك أنشط.</p><span class="pill" style="background:#34A853;color:#fff">استشفاء سريع</span></a>
+    <a class="season-card reveal" style="--acc:#FF9800" href="#download" aria-label="راحة طويلة 15 دقيقة"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>راحة طويلة — 15 دقيقة</h3><p>بعد كل 4 جلسات (قابلة للضبط) خذ راحة عميقة: مشي، أكل، قيلولة خفيفة — ومدة الراحة قابلة للتخصيص.</p><span class="pill" style="background:#FF9800;color:#fff">كل 4 جلسات</span></a>
+    <a class="season-card reveal" style="--acc:#00BCD4" href="#download" aria-label="ستوب ووتش حر"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>ستوب ووتش حر</h3><p>وضع تصاعدي مفتوح للمهام الإبداعية مع إمكانية حفظ الجلسة أو إسقاطها.</p><span class="pill" style="background:#00BCD4;color:#fff">مرونة كاملة</span></a>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="facility-grid">
+    <div class="reveal">
+      <span class="sec-tag">📱 داخل التطبيق</span>
+      <h2 class="sec-title">10 شاشات مصممة للإنجاز</h2>
+      <p class="sec-sub">تايمر، مشاريع، تفاصيل مشروع، مهام، إحصائيات، سجل الجلسات، مكتبة اقتباسات، شاشة تركيز غامرة، وإعدادات شاملة — كلها بخط Cairo الأنيق.</p>
+      <div class="spec-grid">
+        <div class="spec" style="--acc:#6C63FF"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>الهدف اليومي</b><small>قابل للتخصيص بالدقائق — يبدأ بـ 480 دقيقة</small></div>
+        <div class="spec" style="--acc:#00BCD4"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>اختصارات</b><small>Space تشغيل • R إعادة • S تخطي</small></div>
+        <div class="spec" style="--acc:#FF9800"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>صوت حقيقي</b><small>audioplayers + Web Audio API</small></div>
+        <div class="spec" style="--acc:#34A853"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>تخزين Hive</b><small>سريع ومحلي بدون سيرفر</small></div>
+      </div>
+      <ul class="feat-list">
+        <li>ضغطة مطوّلة على الدائرة لتغيير المدة</li>
+        <li>احتفال Completion Overlay عند إنهاء الجلسة</li>
+        <li>مكتبة اقتباسات تحفيزية عربية وإنجليزية</li>
+        <li>وضع التسبيح والدعم الكامل للـ RTL</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="phone" style="transform:none;margin:0 auto">
+        <div class="timer-ring" style="background:conic-gradient(#34A853 0 45%,rgba(255,255,255,.1) 45% 100%)"><div class="timer-inner"><div><b>12:40</b><br><small>إحصائيات الأسبوع 📊</small></div></div></div>
+        <div class="mock-bar"></div><div class="mock-bar short"></div><div class="mock-bar"></div><div class="mock-bar short"></div>
+        <div class="chip-row"><span class="chip on">يومي</span><span class="chip">أسبوعي</span><span class="chip">شهري</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="update">
+  <span class="sec-tag">🆕 التحديث الأخير — v1.5.7</span>
+  <h2 class="sec-title reveal">يفتح على المؤقت مباشرة… والعدّ بالصوت شغّال على طول</h2>
+  <p class="sec-sub reveal">أول ما تفتح التطبيق تلاقي المؤقت قدامك — مش السبحة. والعدّ بصوتك بقى مستمر من غير ما يقف: قول الذكر وعدّادك يتحرك، من غير ما يكتب «استغفر الله» على الشاشة — بتظهر «✓ +N» والعدّاد هو اللي بيزيد. ومعاه كل المميزات: حاسبة الذكر والوقت، النسخ الاحتياطي الكامل، المشاريع والمهام والأهداف، الإحصائيات وسجل الجلسات، مكتبة الاقتباسات، الأصوات المحيطة، والوضع الغامر.</p>
+  <div class="chip-row reveal" style="margin-top:1.1rem">
+    <span class="chip">🎙️ العدّ بصوتك — شغّال على طول</span>
+    <span class="chip">🧮 حاسبة الذكر والوقت</span>
+    <span class="chip">💾 نسخ احتياطي كامل</span>
+    <span class="chip">📁 مشاريع ومهام وأهداف</span>
+    <span class="chip">📊 إحصائيات وسجل الجلسات</span>
+    <span class="chip">📖 مكتبة اقتباسات</span>
+    <span class="chip">🌧️ أصوات محيطة</span>
+    <span class="chip">🕶️ وضع غامر</span>
+    <span class="chip">📳 اهتزاز مستمر</span>
+    <span class="chip">⏱️ يفتح على المؤقت</span>
+  </div>
+  <div class="season-grid">
+    <a class="season-card reveal" style="--acc:#F43F5E" href="#dhikr" aria-label="العدّ بالصوت"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>عِدّ بصوتك… ويفضل شغّال</h3><p>فعّل الوضع الصوتي وقل «سبحان الله» أو أي ذكر من الستة والتطبيق يعدّ تلقائيًا — من غير ما يقف بعد أول تكرار، ومن غير ما يكتب الذكر على الشاشة. يسمعك من بعيد ويحسب، ويعيد تشغيل نفسه لو المايك اتقطع. يعمل على الويب (Chrome/Edge) وفي تطبيق أندرويد.</p></a>
+    <div class="season-card reveal" style="--acc:#FACC15"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v13h16V8"/><path d="M10 12h4"/></svg>نسخة احتياطية كاملة</h3><p>صدّر JSON تتضمن كل شيء: الجلسات، المشاريع، المهام <b>بترتيبها</b>، الاقتباسات المخصصة والإعدادات — واسترجعها على أي جهاز بضغطة وحدة، أو صدّر CSV لجداولك. بدون حساب.</p></div>
+    <a class="season-card reveal" style="--acc:#6C63FF" href="#dhikr" aria-label="حاسبة مدة الورد"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>كم يستغرق وردك؟</h3><p>اختر الذكر وعدد التكرارات وسرعتك، والحاسبة تقدّر لك مدة الورد بالدقائق فورًا.</p></a>
+    <a class="season-card reveal" style="--acc:#00BCD4" href="#dhikr" aria-label="حاسبة عدد التكرارات"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>أقدر أذكر كام مرة؟</h3><p>حدد الدقائق المتاحة معك، واعرف عدد التكرارات الذي يناسب وقتك الحقيقي.</p></a>
+    <a class="season-card reveal" style="--acc:#FF9800" href="#dhikr" aria-label="قياس سرعة الذكر"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>قياس سرعتك الفعلية</h3><p>عُدّ 10 مرات بسرعتك الطبيعية، والحاسبة تحسب متوسط الثواني لكل تكرار وتستخدمه في التقدير.</p></a>
+    <a class="season-card reveal" style="--acc:#34A853" href="#dhikr" aria-label="فتح ذكي من أول مرة"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8L4 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/></svg>يفتح على المؤقت</h3><p>أول ما تفتح التطبيق تلاقي المؤقت قدامك — مش السبحة. والسبحة على بُعد ضغطة، وحاسبة الذكر والوقت تحت المؤقت.</p></a>
+  </div>
+</section>
+
+<section id="download">
+  <span class="sec-tag">📥 التحميل</span>
+  <h2 class="sec-title reveal">حمّل التطبيق في ثوانٍ — مجاناً</h2>
+  <p class="sec-sub reveal">بدون حساب، بدون إعلانات، مفتوح المصدر برخصة MIT. اختر الطريقة المناسبة لجهازك.</p>
+  <div class="pricing-grid">
+    <div class="price-card hot reveal" style="--acc:#34A853"><div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><h3>تطبيق الأندرويد (APK) — التطبيق الأساسي</h3><div class="amount">نسخة كاملة قابلة للتثبيت <span style="font-size:1rem;color:var(--muted)">v1.5.7 • 24MB</span></div><ul><li>✓ ده التطبيق الأساسي نفسه — مش نسخة مختصرة ولا ويب</li><li>✓ يفتح على المؤقت أول ما تفتحه — والسبحة على بُعد ضغطة</li><li>✓ اهتزاز مستمر بعد نهاية الجلسة لحد ما توقفه بنفسك</li><li>✓ عدّ بالصوت + حاسبة الذكر والوقت + مؤقت خلفية دقيق</li><li>✓ ثبّت الملف وفعّل «مصادر غير معروفة» مرة واحدة</li></ul><a class="btn btn-primary" id="apkBtn" href="https://github.com/amr-2155/pomodoro-pro/releases/latest/download/pomodoro-pro-arm64.apk" style="font-size:1.1rem;padding:1rem 2.6rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="apkBtnLabel">حمّل APK الآن</span></a><p style="margin-top:.9rem;font-size:.82rem;color:var(--muted)">لأجهزة arm64 (معظم أجهزة الأندرويد الحديثة) — الرابط دايماً بيجيب آخر إصدار</p></div>
+    <div class="price-card reveal" style="--acc:#6C63FF"><div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>نسخة الويب — تجربة سريعة</h3><div class="amount">افتح واشتغل فوراً</div><ul><li>✓ شغالة من المتصفح مباشرة: موبايل، تابلت، كمبيوتر</li><li>⚠️ مش بديل عن التطبيق الأساسي — «تثبيت التطبيق» من المتصفح بيعمل اختصار PWA، للتثبيت الحقيقي حمّل الـ APK</li><li>✓ أصوات مطر وغابة ومقهى + تنبيهات + وضع ليلي</li><li>✓ تحديثات تلقائية — دايماً آخر نسخة بدون تحميل</li></ul><a class="btn btn-ghost" style="font-size:1.05rem;padding:.95rem 2.4rem" href="https://amr-2155.github.io/pomodoro-pro/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>افتح نسخة الويب</a><p style="margin-top:.9rem;font-size:.82rem;color:var(--muted)">للتجربة السريعة — وعلى أندرويد ثبّت التطبيق الأساسي من الـ APK</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <span class="sec-tag">🖼️ جولة في شاشات التطبيق</span>
+  <h2 class="sec-title reveal">أهم الشاشات والأقسام</h2>
+  <div class="gallery-grid">
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#34A853,#1B6B32)"><div><small>Tasbeeh</small><h3>دائرة السبحة بالعدّاد والهدف</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#6C63FF,#4E4BC8)"><div><small>Timer</small><h3>مؤقت البومودورو الدائري</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#9C27B0,#5E1180)"><div><small>Quotes</small><h3>مكتبة الآيات والأحاديث</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#FF6584,#C81E5B)"><div><small>Projects</small><h3>مشاريع الذِكر والعمل</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#1E8E3E,#0B3D1B)"><div><small>Stats</small><h3>إحصائيات التسبيح اليومية</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#FF9800,#B25A00)"><div><small>Tasks</small><h3>مهام بعدّاد بومودورو</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#00BCD4,#006978)"><div><small>History</small><h3>سجل الجلسات بالعدد والمدة</h3></div></div>
+    <div class="g-card reveal" style="background:linear-gradient(135deg,#1A1D3A,#0E1020)"><div><small>Dark mode</small><h3>وضع ليلي مريح للعين</h3></div></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <span class="sec-tag">⭐ آراء المستخدمين</span>
+  <h2 class="sec-title reveal">ذِكر بالآلاف… وإنجاز بالساعات</h2>
+  <p class="trust-note reveal">🛡️ للمصداقية: هذه آراء تجريبية للعرض وليست تقييمات مستخدمين حقيقيين.</p>
+  <div class="testi-grid" style="margin-top:2rem">
+    <div class="testi reveal"><div class="stars">★★★★★</div><p>"كنت بدوّر على سبحة إلكترونية تحفظ عدّي — لقيت 10,000 استغفار متسجلين بالعدد والمدة. التطبيق ده اتعمل عشاني."</p><b>— مواظب على ورد الاستغفار</b></div>
+    <div class="testi reveal"><div class="stars">★★★★★</div><p>"ألف صلاة على النبي ﷺ كل يوم بقت عادة بفضل الهدف اليومي والاهتزاز مع كل عدّة. والإحصائيات بتشجع."</p><b>— محب للصلاة على النبي ﷺ</b></div>
+    <div class="testi reveal"><div class="stars">★★★★★</div><p>"خفيف، بدون حساب، وبياناتي على جهازي. صدّرت CSV لمديري في الشغل وانبهر."</p><b>— مصممة منتجات</b></div>
+  </div>
+</section>
+
+<section class="prepare" id="how">
+  <span class="sec-tag">📋 كيف تبدأ</span>
+  <h2 class="sec-title reveal">3 خطوات لأول ورد ذِكر</h2>
+  <div class="prepare-grid" style="margin-top:2rem">
+    <div class="prepare-card reveal" style="--acc:#6C63FF"><h3><span class="step-num">1</span>أنشئ مشروع ذِكرك</h3><ul><li>✓ مشروع «استغفار» بهدف 1000</li><li>✓ أو «صلاة على النبي ﷺ» بهدف يومي</li><li>✓ الآيات المناسبة تظهر تلقائياً</li></ul></div>
+    <div class="prepare-card reveal" style="--acc:#34A853"><h3><span class="step-num">2</span>اختر الذِكر وابدأ العدّ</h3><ul><li>✓ 6 أذكار جاهزة بضغطة واحدة</li><li>✓ دوس على الدائرة بإيدك وعدّ</li><li>✓ الحلقة الخضراء تمتلئ معك</li></ul></div>
+    <div class="prepare-card reveal" style="--acc:#FF9800"><h3><span class="step-num">3</span>احتفل وكمل</h3><ul><li>✓ اهتزاز واحتفال عند بلوغ الهدف 🎉</li><li>✓ الجلسة تُحفظ بالعدد والمدة</li><li>✓ تابع إجمالي تسبيحاتك في الإحصائيات</li></ul></div>
+  </div>
+</section>
+
+<section id="uses">
+  <span class="sec-tag">🎯 لمن هذا التطبيق؟</span>
+  <h2 class="sec-title reveal">اتعمل للذاكرين أولاً… وينفع الجميع</h2>
+  <div class="area-cities" style="margin-top:2rem">
+    <a class="area-city reveal" style="--acc:#34A853" href="#download" aria-label="الذاكرون"><div class="time">DHIKR • الورد اليومي</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>الذاكرون</h3><p>ورد استغفار وصلاة على النبي ﷺ بعدّاد وهدف يومي، وإحصائية تفرحك كل ليلة. ده سبب وجود التطبيق أصلاً.</p></a>
+    <a class="area-city reveal" style="--acc:#6C63FF" href="#download" aria-label="المبرمجون"><div class="time">DEVS • برمجة</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>المبرمجون</h3><p>جلسات تركيز عميق للكود مع ستوب ووتش للـ debugging الطويل وإحصائيات للمشاريع.</p></a>
+    <a class="area-city reveal" style="--acc:#FF6584" href="#download" aria-label="الفريلانسرز"><div class="time">FREELANCE • عمل حر</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>الفريلانسرز</h3><p>تتبع الوقت لكل عميل/مشروع وصدّر CSV للفواتير. بياناتك ملكك.</p></a>
+    <a class="area-city reveal" style="--acc:#FF9800" href="#download" aria-label="الكتّاب وصناع المحتوى"><div class="time">WRITERS • كتابة</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>الكتّاب وصناع المحتوى</h3><p>تغلّب على التسويف بجلسات قصيرة وأصوات مقهى تحفّز الإبداع.</p></a>
+    <a class="area-city reveal" style="--acc:#00BCD4" href="#download" aria-label="الطلاب"><div class="time">STUDENTS • مذاكرة</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>الطلاب</h3><p>قسّم المنهج لجلسات 25 دقيقة وتابع إنجازك بالرسوم. مثالي للثانوية والقدرات والجامعة.</p></a>
+  </div>
+</section>
+
+<section id="calc" style="background:linear-gradient(180deg,#0E1020,#141736)">
+  <span class="sec-tag">🧮 حاسبة الذكر والوقت — نسخة تفاعلية</span>
+  <h2 class="sec-title reveal" style="color:#fff">قدّر وردك قبل ما تبدأ</h2>
+  <p class="sec-sub reveal" style="color:#C3C7DE">دي نفس الحاسبة اللي بتلاقيها تحت المؤقت: كم دقيقة تأخذ 500 استغفار؟ أو كم تكرار يناسب الوقت المتاح؟ جربها هنا مباشرة.</p>
+  <div class="calc-grid">
+    <div class="calc-card reveal">
+      <div class="calc-ring" id="calcRing" role="button" tabindex="0" aria-label="اضغط لقياس سرعتك الفعلية في التسبيح">
+        <div class="calc-inner"><b id="calcBig">≈ 8 د</b><small id="calcSub">500 تسبيحة • اضغط لقياس سرعتك</small></div>
+      </div>
+      <div style="text-align:center"><span class="calc-note" id="calcSpeedNote">سرعتك الحالية: 1 ثانية/تسبيحة</span></div>
+    </div>
+    <div class="calc-card reveal">
+      <div class="calc-modes" id="calcModes" style="margin-top:0">
+        <button class="calc-chip on" data-mode="reps">📈 من العدد → الوقت</button>
+        <button class="calc-chip" data-mode="time">⏱️ من الوقت → العدد</button>
+      </div>
+      <div class="calc-speeds" id="calcSpeeds">
+        <button class="calc-chip" data-speed="0.7">⚡ سريع · 0.7ث</button>
+        <button class="calc-chip on" data-speed="1">⚖️ متوسط · 1ث</button>
+        <button class="calc-chip" data-speed="1.5">🐢 متمهل · 1.5ث</button>
+      </div>
+      <div class="calc-field" id="calcRepsField">
+        <label><span>عدد التكرارات</span><b id="calcRepsOut">500 📿</b></label>
+        <input type="range" id="calcReps" min="10" max="10000" step="10" value="500" aria-label="عدد التكرارات">
+      </div>
+      <div class="calc-field" id="calcMinsField" style="display:none">
+        <label><span>الوقت المتاح (دقيقة)</span><b id="calcMinsOut">30 د</b></label>
+        <input type="range" id="calcMins" min="1" max="120" step="1" value="30" aria-label="الوقت المتاح بالدقائق">
+      </div>
+      <p class="calc-note" style="margin-top:.9rem">👆 اضغط الدائرة مرتين متتاليتين وقلبنا يقيس سرعتك الفعلية بالعدّ — زي ما بيحصل في التطبيق.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stats" style="background:linear-gradient(180deg,#141736,#0E1020)">
+  <span class="sec-tag">📊 إحصائياتك — شكلها في التطبيق</span>
+  <h2 class="sec-title reveal" style="color:#fff">تكمل اسبوعك… وتفرح بأرقامك</h2>
+  <p class="sec-sub reveal" style="color:#C3C7DE">رسوم يومية وأسبوعية وشهرية لكل تسبيحاتك وجلسات بومودورو، وكل بياناتك محفوظة محلياً على جهازك. دي عينة من شكل الرسم داخل التطبيق — جرّب وشوف بنفسك.</p>
+  <div class="stats-card reveal">
+    <div class="stats-top">
+      <div class="stats-chips" id="statsChips">
+        <button class="calc-chip on" data-set="dhikr">📿 تسبيح</button>
+        <button class="calc-chip" data-set="focus">⏱️ دقائق تركيز</button>
+      </div>
+      <div class="stats-total"><b id="statsTotal">5,030</b><small>إجمالي الأسبوع</small></div>
+    </div>
+    <div class="stats-bars" id="statsBars" role="group" aria-label="رسم بياني لأسبوعك — بدّل بين تسبيح وتركيز">
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:45%"><span class="tip">450</span></i><span>السبت</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:89%"><span class="tip">890</span></i><span>الأحد</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:64%"><span class="tip">640</span></i><span>الاثنين</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:100%"><span class="tip">1000</span></i><span>الثلاثاء</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:75%"><span class="tip">750</span></i><span>الأربعاء</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:100%"><span class="tip">1000</span></i><span>الخميس</span></button>
+      <button class="sbar" tabindex="0"><i class="fill" style="--h:30%"><span class="tip">300</span></i><span>الجمعة</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <span class="sec-tag">❓ الأسئلة الشائعة</span>
+  <h2 class="sec-title reveal">كل ما تريد معرفته</h2>
+  <div class="faq-list" style="margin-top:2rem">
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">🧮 ما هي حاسبة الذكر والوقت؟ <span>+</span></button><div class="faq-a"><p>حاسبة داخل شاشة المؤقت (وضع «تصاعدي») تقدّر مدة وردك من عدد التكرارات وسرعتك، أو العكس: كم تكرارًا يناسب دقائقك المتاحة — مع قياس سرعتك الفعلية بالعدّ. كل الحسابات محلية وفورية بدون إنترنت.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">👋 ماذا أرى عند أول فتح للتطبيق؟ <span>+</span></button><div class="faq-a"><p>يفتح التطبيق على شاشة المؤقت مباشرة — مش على السبحة. السبحة على بُعد ضغطة من زر التبديل، وحاسبة الذكر والوقت تحت المؤقت على بُعد تمريرة واحدة.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">🎙️ هل يعدّ التطبيق بصوتي؟ <span>+</span></button><div class="faq-a"><p>نعم. على نسخة الويب (متصفحا Chrome/Edge) وفي تطبيق أندرويد: فعِّل الوضع الصوتي، وقل «سبحان الله» أو «أستغفر الله» أو أي ذكر من الستة، والتطبيق يعدّ تلقائيًا — ويبقى شغّال على طول طول ما الخاصية مفتوحة، من غير ما يكتب الذكر على الشاشة. يلزم السماح للميكروفون، ولا يعمل على متصفحات لا تدعم التعرف على الكلام.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل التطبيق مجاني فعلاً؟ <span>+</span></button><div class="faq-a"><p>نعم 100% ومفتوح المصدر برخصة MIT. لا إعلانات، لا اشتراكات، لا حساب مطلوب. حمّله من GitHub Pages أو Releases.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل يدعم اللغة العربية؟ <span>+</span></button><div class="faq-a"><p>نعم بالكامل: واجهة عربية RTL بخط Cairo الجميل مع دعم إنجليزي، وتبديل فوري من الإعدادات.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل يعمل بدون إنترنت؟ <span>+</span></button><div class="faq-a"><p>نعم. نسخة الويب PWA تعمل أوفلاين بعد أول زيارة، وتطبيقات الموبايل تعمل دائماً أوفلاين.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">كيف أثبّته على أندرويد؟ <span>+</span></button><div class="faq-a"><p>دوس زر «حمّل APK الآن» في قسم التحميل وحمّل الملف مباشرة، وفعّل "التثبيت من مصادر غير معروفة" ثم ثبّت.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل التنبيه يعمل لو أغلقت التطبيق؟ <span>+</span></button><div class="faq-a"><p>على أندرويد نعم — مؤقت خلفية دقيق (foreground task + exact alarm) يرن حتى لو التطبيق مقفول. على الويب يلزم بقاء التبويب مفتوحاً.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">أين تُحفظ بياناتي؟ <span>+</span></button><div class="faq-a"><p>محلياً على جهازك (قاعدة Hive سريعة) — لا سيرفرات ولا تتبع. ويمكنك تصدير نسخة احتياطية JSON تشمل كل بياناتك (الجلسات، المشاريع، المهام بترتيبها، الاقتباسات المخصصة، الإعدادات)، واستعادتها بضغطة واحدة على أي جهاز — أو تصدير CSV لجداولك.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">ما مدد الجلسات الافتراضية؟ <span>+</span></button><div class="faq-a"><p>تركيز 25 دقيقة، قصيرة 5، طويلة 15، كل 4 جلسات — وكلها قابلة للتخصيص، مع هدف يومي قابل للتحديد بالدقائق (يبدأ بـ 480 دقيقة).</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">ما الأصوات المتاحة؟ <span>+</span></button><div class="faq-a"><p>مطر، غابة، محيط، مقهى، ضوضاء بيضاء على الويب، مع صوت تكتكة وجرس انتهاء وتنبيه اهتزاز.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل يوجد إحصائيات؟ <span>+</span></button><div class="faq-a"><p>نعم: رسوم يومية وأسبوعية وشهرية، بداية أسبوع قابلة للضبط، وتقدّم لكل مشروع ومهمة — بما فيها تسبيحات اليوم وإجمالي التسبيحات.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">📿 كيف أضبط هدف 1000 استغفار؟ <span>+</span></button><div class="faq-a"><p>أنشئ مشروعاً باسم «استغفار»، واضغط مطولاً على دائرة السبحة لضبط الهدف 1000، واختر ذكر «أستغفر الله» وابدأ العد باللمس. الحلقة الخضراء تمتلئ حتى الاحتفال ببلوغ الهدف.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">⏱️ هل تُحفظ مدة جلسة الذكر؟ <span>+</span></button><div class="faq-a"><p>نعم — كل جلسة تسبيح تُحفظ بعدد التكرارات والمدة المستغرقة معاً، وتظهر في سجل الجلسات والإحصائيات. ولو قفلت التطبيق ورجعت، عدّك محفوظ ومكمل.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">💬 ما هي الأذكار والاقتباسات داخل التطبيق؟ <span>+</span></button><div class="faq-a"><p>6 أذكار جاهزة: أستغفر الله، اللهم صلِّ على محمد ﷺ، سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله — ومكتبة آيات قرآنية وأحاديث صحيحة مصنفة (استغفار، أذكار، قرآن، صلاة) يعرض لك منها المناسب لموضوع مشروعك تلقائياً.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">كيف أبلّغ عن مشكلة أو أقترح ميزة؟ <span>+</span></button><div class="faq-a"><p>افتكر الأسهل: واتساب <b>01019959117</b>، فيسبوك <b>facebook.com/AmrSaidAI</b>، أو إيميل <b>amrsmka36@gmail.com</b> — هنرد عليك مباشرة. وكمان تقدر تفتح Issue على GitHub: github.com/amr-2155/pomodoro-pro — المشروع نشط ويرحّب بالمساهمات.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-banner reveal">
+    <h2 style="font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:900">جاهز تبدأ وردك اليومي؟ 📿</h2>
+    <p style="opacity:.9;margin:.6rem 0 1.6rem">ألف استغفار في اليوم تبعد عنك ضغطة واحدة — «لَا يَزَالُ لِسَانُكَ رَطْبًا بِذِكْرِ اللهِ» — رواه الترمذي.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a class="btn" style="background:#fff;color:#4E4BC8" href="https://amr-2155.github.io/pomodoro-pro/" target="_blank" rel="noopener">🚀 ابدأ مجاناً الآن</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="sec-tag">📮 تواصل معنا</span>
+  <h2 class="sec-title reveal">اتكلم معنا مباشرة — نرد عليك بسرعة</h2>
+  <div class="contact-grid reveal">
+    <div class="contact-card" style="--acc:#1877F2">
+      <a class="contact-ico" href="https://www.facebook.com/AmrSaidAI/" target="_blank" rel="noopener" aria-label="افتح صفحتنا على فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></a>
+      <h3>فيسبوك</h3>
+      <p>تابعنا وابعتلنا على الصفحة</p>
+      <a href="https://www.facebook.com/AmrSaidAI/" target="_blank" rel="noopener">facebook.com/AmrSaidAI</a>
+    </div>
+    <div class="contact-card" style="--acc:#25D366">
+      <a class="contact-ico" href="https://wa.me/201019959117" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      <h3>واتساب</h3>
+      <p>اقتراح، مشكلة، أو حتى طلب ميزة</p>
+      <a href="https://wa.me/201019959117" target="_blank" rel="noopener">01019959117</a>
+    </div>
+    <div class="contact-card" style="--acc:#EA4335">
+      <a class="contact-ico" href="mailto:amrsmka36@gmail.com" aria-label="أرسل لنا بريدًا إلكترونيًا"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+      <h3>بريد إلكتروني</h3>
+      <p>للمقترحات والشراكات</p>
+      <a href="mailto:amrsmka36@gmail.com">amrsmka36@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<a id="stickyCta" href="#download">⬇ حمّل التطبيق مجاناً — v1.5.7</a>
+<button id="toTop" aria-label="العودة للأعلى">↑</button>
+<footer>
+  <div><a href="#dhikr">الذِّكر</a><a href="#quotes">اقتباسات</a><a href="#features">المزايا</a><a href="#update">الجديد 🆕</a><a href="#download">تحميل</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a><a href="https://github.com/amr-2155/pomodoro-pro" target="_blank" rel="noopener">GitHub</a></div>
+  <div style="margin-top:.8rem;display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap"><a href="https://www.facebook.com/AmrSaidAI/" target="_blank" rel="noopener">📘 فيسبوك</a><a href="https://wa.me/201019959117" target="_blank" rel="noopener">💬 واتساب</a><a href="mailto:amrsmka36@gmail.com">📧 البريد</a></div>
+  <p style="margin-top:1rem">© 2026 Pomodoro Pro — MIT License <span class="ver">v1.5.7</span> • صُنع للذِكر أولاً 💚 • «فَاذْكُرُونِي أَذْكُرْكُمْ» — البقرة: 152</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+if(!window.gsap)document.documentElement.classList.add('no-gsap');
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+/* scroll progress bar */
+const scrollBar=document.getElementById('scrollBar');
+function paintScrollBar(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-innerHeight;
+  scrollBar&&(scrollBar.style.transform='scaleX('+(max>0?Math.min(scrollY/max,1):0)+')');
+}
+addEventListener('scroll',paintScrollBar,{passive:true});paintScrollBar();
+menuBtn.onclick=()=>navLinks.classList.toggle('open');
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+document.querySelectorAll('.faq-q').forEach(btn=>btn.onclick=()=>{
+  const item=btn.parentElement,was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('span').textContent='+';i.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+  if(!was){item.classList.add('open');btn.querySelector('span').textContent='−';btn.setAttribute('aria-expanded','true')}
+});
+if(window.gsap&&!window.RM){gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+gsap.to('.hero h1',{y:-40,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#phoneTilt',{y:40,rotateY:-4,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});}
+/* motion counters: start from 0 on first view, no dependency risk */
+document.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0'});
+function animCount(el){const target=+el.dataset.count;if(window.RM||!(target>0)){el.textContent=target;return}const t0=performance.now(),D=1500;function fr(t){const p=Math.min((t-t0)/D,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(fr)}requestAnimationFrame(fr)}
+if('IntersectionObserver' in window){
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animCount(e.target);cio.unobserve(e.target)}}),{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+}else{document.querySelectorAll('[data-count]').forEach(animCount)}
+/* ── Quotes rotator: real quotes from the app's QuoteLibrary, every 5s ── */
+const QUOTES=[
+ {t:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',s:'الرعد: 28',c:'الأذكار والدعاء'},
+ {t:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',s:'البقرة: 152',c:'الأذكار والدعاء'},
+ {t:'مَنْ قَالَ سُبْحَانَ اللهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَلَوْ كَانَتْ مِثْلَ زَبَدِ البَحْرِ',s:'رواه البخاري',c:'الأذكار والدعاء'},
+ {t:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي المِيزَانِ: سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ العَظِيمِ',s:'رواه البخاري',c:'الأذكار والدعاء'},
+ {t:'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',s:'الزمر: 53',c:'الاستغفار والتوبة'},
+ {t:'فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا',s:'نوح: 10',c:'الاستغفار والتوبة'},
+ {t:'لَا يَزَالُ لِسَانُكَ رَطْبًا بِذِكْرِ اللهِ',s:'رواه الترمذي',c:'الأذكار والدعاء'},
+ {t:'مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُهُ مَثَلُ الحَيِّ وَالمَيِّتِ',s:'رواه البخاري',c:'الأذكار والدعاء'},
+ {t:'وَالْعَصْرِ • إِنَّ الْإِنسَانَ لَفِي خُسْرٍ • إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ',s:'سورة العصر',c:'الوقت'},
+ {t:'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالفَرَاغُ',s:'رواه البخاري',c:'الوقت'}
+];
+let qi=0,qTimer=null;
+const qT=document.getElementById('quoteText'),qS=document.getElementById('quoteSource'),qC=document.getElementById('quoteCat'),qD=document.getElementById('quoteDots');
+QUOTES.forEach((_,i)=>{const d=document.createElement('span');d.className='qdot'+(i===0?' on':'');d.onclick=()=>showQuote(i,true);qD.appendChild(d)});
+function showQuote(i,manual){
+  qi=(i+QUOTES.length)%QUOTES.length;
+  const q=QUOTES[qi];
+  const apply=()=>{qT.textContent=q.t;qS.textContent=q.s;qC.textContent=q.c;
+    qD.querySelectorAll('.qdot').forEach((d,j)=>d.classList.toggle('on',j===qi))};
+  if(!window.gsap||window.RM){apply();if(manual)restartQuotes();return}
+  gsap.timeline()
+    .to([qT,qS,qC],{opacity:0,y:14,duration:.35,ease:'power2.in',stagger:.03})
+    .add(apply)
+    .to([qT,qS,qC],{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.06});
+  if(manual)restartQuotes();
+}
+function restartQuotes(){if(window.RM)return;clearInterval(qTimer);qTimer=setInterval(()=>showQuote(qi+1),5000)}
+restartQuotes();
+document.getElementById('quoteCard').addEventListener('mouseenter',()=>clearInterval(qTimer));
+document.getElementById('quoteCard').addEventListener('mouseleave',restartQuotes);
+/* ── Interactive tasbeeh demo (mirrors the real TasbeehService) ── */
+let dCount=0,dGoal=100,dStart=null,dTick=null;
+const dCountEl=document.getElementById('demoCount'),dRing=document.getElementById('demoRing'),
+      dTime=document.getElementById('demoTime'),dGoalEl=document.getElementById('demoGoal'),
+      dGoalBtn=document.getElementById('demoGoalBtn'),dPill=document.querySelector('.live-pill');
+function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function paintRing(){
+  const p=dGoal>0?Math.min(dCount/dGoal,1):0;
+  dRing.style.background=`conic-gradient(#34A853 0 ${p*100}%,rgba(255,255,255,.1) ${p*100}% 100%)`;
+}
+dRing.onclick=()=>{
+  if(!dStart){dStart=Date.now();dTick=setInterval(()=>{dTime.textContent=fmtT(Math.floor((Date.now()-dStart)/1000))},1000);dPill.classList.add('on')}
+  dCount++;dCountEl.textContent=dCount;paintRing();
+  if(dGoal>0&&dCount===dGoal){dRing.classList.remove('goal-pop');void dRing.offsetWidth;dRing.classList.add('goal-pop');dGoalBtn.textContent='🎉 ما شاء الله! بلغت الهدف'}
+};
+dRing.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dRing.onclick()}});
+document.getElementById('demoReset').onclick=()=>{dCount=0;dCountEl.textContent='0';paintRing()};
+dGoalBtn.onclick=()=>{dGoal=dGoal===100?500:dGoal===500?1000:100;dGoalEl.textContent=dGoal;dGoalBtn.textContent='🎯 الهدف: '+dGoal;paintRing()};
+document.querySelectorAll('#demoChips .dchip').forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll('#demoChips .dchip').forEach(c=>c.classList.remove('on'));
+  ch.classList.add('on');document.getElementById('demoDhikr').textContent=ch.textContent;
+});
+/* hero mini tasbeeh auto-demo */
+let hCount=347;const hEl=document.getElementById('heroCount'),hRing=document.getElementById('heroTasbeeh');
+const heroDhikrs=['أستغفر الله','اللهم صلِّ على محمد ﷺ','سبحان الله','الحمد لله'];
+let hi=0;
+if(!window.RM)setInterval(()=>{
+  hCount++;if(hCount>1000){hCount=0;hi=(hi+1)%heroDhikrs.length;document.getElementById('heroDhikr').textContent=heroDhikrs[hi]}
+  hEl.textContent=hCount;
+  hRing.style.background=`conic-gradient(#34A853 0 ${hCount/10}%,rgba(255,255,255,.1) ${hCount/10}% 100%)`;
+},900);
+/* ── Million-dollar upgrade: theme, sticky CTA, cursor glow ── */
+(function(){
+const root=document.documentElement;
+const btn=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
+function syncTheme(){const t=root.dataset.theme||'light';btn.textContent=t==='dark'?'☀️':'🌙';btn.setAttribute('aria-label',t==='dark'?'التبديل للوضع النهاري':'التبديل للوضع الليلي');if(meta)meta.setAttribute('content',t==='dark'?'#0E1020':'#F4F5F9')}
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem('pp-theme',t)}catch(e){}syncTheme()}
+btn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');syncTheme();
+if(window.RM)root.classList.add('rm');
+const sticky=document.getElementById('stickyCta'),dl=document.getElementById('download'),toTop=document.getElementById('toTop');
+function onSX(){const y=scrollY;toTop.classList.toggle('show',y>600);if(dl){const r=dl.getBoundingClientRect();sticky.classList.toggle('show',y>innerHeight*0.9&&r.top>innerHeight*0.4)}}
+addEventListener('scroll',onSX,{passive:true});onSX();
+toTop.onclick=()=>scrollTo({top:0,behavior:window.RM?'auto':'smooth'});
+const hero=document.querySelector('.hero');
+if(hero&&!window.RM&&matchMedia('(pointer:fine)').matches){
+  const glow=document.createElement('div');glow.className='hero-glow';hero.appendChild(glow);
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;glow.style.background=`radial-gradient(440px at ${x}px ${y}px,rgba(139,131,255,.18),transparent 70%)`});
+}
+})();
+
+// ---- Direct APK download (no intermediate page) ----
+// GitHub release assets are served with `Content-Disposition: attachment`, so a
+// plain click on the anchor saves the file directly — no Blob/CORS dance needed.
+// The link points at the *stable* `releases/latest` asset name, so it always
+// downloads the newest build of the main app without editing this page again.
+(function(){
+  var btn=document.getElementById('apkBtn');
+  if(!btn)return;
+  var label=document.getElementById('apkBtnLabel');
+  btn.addEventListener('click',function(){
+    if(!label)return;
+    label.textContent='جارٍ بدء التحميل…';
+    setTimeout(function(){ label.textContent='حمّل APK الآن'; },3000);
+  });
+})();
+
+/* ── Preloader: smooth fake progress → fade out on load (max ~2.6s) ── */
+(function(){
+  var pre=document.getElementById('preloader'),bar=document.getElementById('preloadProgress');
+  if(!pre)return;
+  if(window.RM){pre.remove();return}
+  var p=0,done=false;
+  var tick=setInterval(function(){
+    p=Math.min(p+(p<70?6:3),92);
+    bar.style.width=p+'%';
+  },90);
+  function finish(){
+    if(done)return;done=true;
+    clearInterval(tick);bar.style.width='100%';
+    setTimeout(function(){pre.classList.add('fade');setTimeout(function(){pre.remove()},700)},250);
+  }
+  addEventListener('load',finish);
+  setTimeout(finish,2600);
+})();
+
+/* ── Hero parallax layers: scroll + slow mouse drift (pointer:fine only) ── */
+(function(){
+  if(window.RM)return;
+  var hero=document.querySelector('.hero'),l1=document.querySelector('.parallax .layer-1'),
+      l2=document.querySelector('.parallax .layer-2'),l3=document.querySelector('.parallax .layer-3');
+  if(!hero||!l1)return;
+  var mx=0,my=0,cx=0,cy=0,frame=null;
+  function paint(){
+    var y=Math.min(scrollY,900);
+    l1.style.transform='translateY('+(y*.18+cx*14)+'px) translateX('+(cy*10)+'px)';
+    l2.style.transform='translateY('+(y*.32-cx*18)+'px) translateX('+(-cy*14)+'px)';
+    l3.style.transform='translateY('+(y*.5+cx*22)+'px)';
+  }
+  addEventListener('scroll',function(){if(!frame){frame=requestAnimationFrame(function(){paint();frame=null})}},{passive:true});
+  if(matchMedia('(pointer:fine)').matches)hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    cx=(e.clientX-r.left)/r.width-.5;cy=(e.clientY-r.top)/r.height-.5;
+    if(!frame){frame=requestAnimationFrame(function(){paint();frame=null})}
+  });
+})();
+
+/* ── حاسبة الذكر والوقت (mirrors the in-app calculator modes) ── */
+(function(){
+  var ring=document.getElementById('calcRing');if(!ring)return;
+  var big=document.getElementById('calcBig'),sub=document.getElementById('calcSub'),
+      note=document.getElementById('calcSpeedNote'),
+      repsIn=document.getElementById('calcReps'),minsIn=document.getElementById('calcMins'),
+      repsOutT=document.getElementById('calcRepsOut'),minsOutT=document.getElementById('calcMinsOut'),
+      repsField=document.getElementById('calcRepsField'),minsField=document.getElementById('calcMinsField'),
+      modes=document.getElementById('calcModes'),speeds=document.getElementById('calcSpeeds');
+  var mode='reps',reps=500,mins=30,speed=1,tapPrev=null;
+  function fmtDur(secs){
+    if(secs<60)return '≈ '+secs+' ث';
+    var m=Math.floor(secs/60),s=secs%60;
+    if(m<60)return '≈ '+m+' د'+(s?' و'+s+' ث':'');
+    return '≈ '+Math.floor(m/60)+' س '+(m%60)+' د';
+  }
+  function paint(){
+    if(mode==='reps'){
+      var secs=Math.round(reps*speed);
+      big.textContent=fmtDur(secs);
+      sub.textContent=reps+' تسبيحة'+(repsIn?' • اسحب لتغيير العدد':'');
+    }else{
+      var n=Math.max(1,Math.round(mins*60/speed));
+      big.textContent=n+'';
+      sub.textContent='في '+mins+' دقيقة متاحة';
+    }
+    note.textContent='سرعتك الحالية: '+speed+' ثانية/تسبيحة'+
+      (speeds.querySelector('.calc-chip.on')?'':' • مقاسة من عدّك ✅');
+  }
+  function setChipOn(container,btn){container.querySelectorAll('.calc-chip').forEach(function(c){c.classList.toggle('on',c===btn)})}
+  modes.querySelectorAll('.calc-chip').forEach(function(btn){btn.onclick=function(){
+    setChipOn(modes,btn);mode=btn.dataset.mode;
+    repsField.style.display=mode==='reps'?'':'none';
+    minsField.style.display=mode==='time'?'':'none';
+    paint();
+  }});
+  speeds.querySelectorAll('.calc-chip').forEach(function(btn){btn.onclick=function(){
+    setChipOn(speeds,btn);speed=+btn.dataset.speed;tapPrev=null;paint();
+  }});
+  if(repsIn)repsIn.oninput=function(){
+    reps=+repsIn.value;
+    repsOutT.textContent=reps+' 📿';
+    paint();
+  };
+  if(minsIn)minsIn.oninput=function(){
+    mins=+minsIn.value;
+    minsOutT.textContent=mins+' د';
+    paint();
+  };
+  function measure(){
+    var now=Date.now();
+    if(!tapPrev){
+      tapPrev=now;
+      sub.textContent='⏱ مستني لمسة تانية لقياس سرعتك…';
+      return;
+    }
+    var dt=(now-tapPrev)/1000;
+    tapPrev=null;
+    if(dt>=.35&&dt<=4){
+      speed=Math.round(dt*10)/10;
+      speeds.querySelectorAll('.calc-chip').forEach(function(c){c.classList.remove('on')});
+      ring.classList.remove('goal-pop');void ring.offsetWidth;ring.classList.add('goal-pop');
+      paint();
+    }else{
+      sub.textContent='لمسة بعيدة زيادة — دوس مرتين سريعتين 😄';
+    }
+  }
+  ring.addEventListener('click',measure);
+  ring.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();measure()}});
+  paint();
+})();
+
+/* ── Interactive weekly stats (mirrors the in-app fl_chart views) ── */
+(function(){
+  var bars=document.getElementById('statsBars');if(!bars)return;
+  var DATA={dhikr:[450,890,640,1000,750,1000,300],focus:[25,125,50,150,100,75,50]};
+  var total=document.getElementById('statsTotal'),
+      chips=document.getElementById('statsChips'),
+      set='dhikr';
+  function paint(k){
+    var arr=DATA[k],max=Math.max.apply(null,arr);
+    bars.querySelectorAll('.sbar').forEach(function(b,i){
+      var v=arr[i];
+      b.querySelector('.fill').style.setProperty('--h',Math.max(6,Math.round(v/max*100))+'%');
+      b.querySelector('.tip').textContent=v.toLocaleString('ar-EG');
+      b.querySelector('.fill').style.transitionDelay=(i*70)+'ms';
+    });
+    total.textContent=arr.reduce(function(a,b){return a+b},0).toLocaleString('ar-EG');
+  }
+  chips.querySelectorAll('.calc-chip').forEach(function(btn){btn.onclick=function(){
+    chips.querySelectorAll('.calc-chip').forEach(function(c){c.classList.toggle('on',c===btn)});
+    set=btn.dataset.set;paint(set);
+  }});
+  paint(set);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){bars.classList.add('go');io.disconnect()}
+    })},{threshold:.35});
+    io.observe(bars);
+  }else{bars.classList.add('go')}
+  if(window.RM)bars.classList.add('go');
+})();
+
+/* ── Micro-interactions: 3D card tilt, button ripple, magnetic CTA ── */
+(function(){
+  if(window.RM||!matchMedia('(pointer:fine)').matches)return;
+  /* 3D tilt following the pointer */
+  document.querySelectorAll('.service-card,.area-city,.season-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transition='transform .08s linear';
+      card.style.transform='perspective(900px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*9).toFixed(2)+'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform='';card.style.transition='';});
+  });
+  /* ripple pulse on taps */
+  document.querySelectorAll('.btn,.calc-chip,.dchip').forEach(function(b){
+    b.addEventListener('click',function(e){
+      var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+      var s=document.createElement('span');s.className='ripple';
+      s.style.width=s.style.height=d+'px';
+      s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+      b.appendChild(s);setTimeout(function(){s.remove()},700);
+    });
+  });
+  /* magnetic pull on hero CTAs */
+  document.querySelectorAll('.hero-btns .btn').forEach(function(b){
+    b.addEventListener('mousemove',function(e){
+      var r=b.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.3;
+      b.style.transition='transform .1s';
+      b.style.transform='translate('+x.toFixed(1)+'px,'+(y-2).toFixed(1)+'px)';
+    });
+    b.addEventListener('mouseleave',function(){
+      b.style.transform='';b.style.transition='transform .35s cubic-bezier(.22,1,.36,1)';
+    });
+  });
+})();
+</script>
+</body>
+</html>

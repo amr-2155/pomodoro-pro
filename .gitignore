@@ -55,8 +55,7 @@ lib.zip
 # assets (or workflow artifacts) instead of committing them.
 /releases/
 
-# Landing site lives in its own repo (amr-2155/pomodoro-landing)
-/landing/
+# Landing site is tracked in this repo under landing/
 
 # Local-only content that must never be committed (the first is ~1.7 GB)
 /ZATNA SPIN/
