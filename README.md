@@ -24,6 +24,8 @@ Works on **Web (PWA)**, **Android (APK)**, and iOS — all from a single codebas
 
 Try it online: **https://amr-2155.github.io/pomodoro-pro/**
 
+Landing page (source in [`landing/`](landing/)): **https://amr-2155.github.io/pomodoro-pro/landing/**
+
 ## 📲 Download Android APK
 
 This is the **main app** — the same build as the web version, packaged for Android.

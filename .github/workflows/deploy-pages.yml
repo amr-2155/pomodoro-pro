@@ -29,6 +29,10 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --base-href /pomodoro-pro/
+      - name: Include landing page
+        run: |
+          mkdir -p build/web/landing
+          cp -r landing/. build/web/landing/
       - name: Stamp service worker with build id
         run: sed -i "s/__BUILD__/${GITHUB_SHA}/g" build/web/sw.js
       - uses: actions/upload-pages-artifact@v3
